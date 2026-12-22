@@ -2,7 +2,7 @@
 // Usage: node tools/run-tests.js index.html
 const fs = require('fs'), vm = require('vm');
 const html = fs.readFileSync(process.argv[2] || 'public/index.html', 'utf8');
-const ctx = { console }; vm.createContext(ctx);
+const ctx = { console, TextEncoder, TextDecoder }; vm.createContext(ctx);
 for (const id of ['i18n', 'core', 'tests']) {
   const m = html.match(new RegExp('<script id="' + id + '">([\\s\\S]*?)</script>'));
   if (!m) { console.error('missing script block: ' + id); process.exit(2); }

@@ -80,6 +80,10 @@ a { color: inherit; }
 .mlist { display: grid; gap: 10px; }
 .perm-c { text-align: center; width: 140px; }
 .perm-c input { width: 20px; height: 20px; accent-color: var(--wag-orange); }
+.exp-opt { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; border: 1.5px solid var(--line); background: var(--wag-white); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; font: inherit; color: inherit; }
+.exp-opt:hover { border-color: var(--wag-black); background: var(--yellow-tint); }
+.exp-opt > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.exp-ic { font-size: 28px; }
 .mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .mc-card { display: flex; flex-direction: column; gap: 6px; }
 .mc-top { display: flex; align-items: center; gap: 8px; }
@@ -430,7 +434,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       app_sub: 'คลังอะไหล่และต้นทุนซ่อม WAG',
       role: 'บทบาท', user: 'ผู้ใช้',
       role_EN: 'EN (วิศวะ)', role_TECH: 'ช่าง', role_AC: 'บัญชี (AC)',
-      online_banner: 'ออนไลน์ · ข้อมูลเก็บบนเซิร์ฟเวอร์ (Neon) ทุกคนเห็นชุดเดียวกัน', syncing: 'กำลังบันทึก…', sync_failed: 'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ข้อมูลถูกโหลดใหม่', sync_offline: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง', session_expired: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่', err_busy_try_again: 'มีคนบันทึกพร้อมกัน ลองอีกครั้ง', err_unauthorized: 'กรุณาเข้าสู่ระบบ', err_server_error: 'เซิร์ฟเวอร์ขัดข้อง',
+      export: 'Export', export_pick: 'เลือกรูปแบบไฟล์ที่ต้องการ', export_xlsx_d: 'เปิดใน Excel / Google Sheets ได้ แยกชีตตามหัวข้อ เหมาะกับดูหรือทำรายงาน', export_json_d: 'สำรองข้อมูลทั้งระบบ ใช้ Import กลับเข้าระบบได้', export_done: 'ดาวน์โหลดไฟล์แล้ว', sheet_repairs: 'ประวัติซ่อม', branch_name_x: 'ชื่อสาขา', return_no_x: 'เลขที่คืน', credit_x: 'มูลค่าคืน', ref_doc_x: 'เลขเอกสาร', received_by_x: 'ผู้รับเข้า', province_x: 'จังหวัด', withdraw_count_x: 'จำนวนครั้งที่เบิก', returned_x: 'คืนแล้ว', net_x: 'สุทธิ', parts_cost_x: 'ค่าอะไหล่', other_cost_x: 'ค่าใช้จ่ายอื่น', online_banner: 'ออนไลน์ · ข้อมูลเก็บบนเซิร์ฟเวอร์ (Neon) ทุกคนเห็นชุดเดียวกัน', syncing: 'กำลังบันทึก…', sync_failed: 'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ข้อมูลถูกโหลดใหม่', sync_offline: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง', session_expired: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่', err_busy_try_again: 'มีคนบันทึกพร้อมกัน ลองอีกครั้ง', err_unauthorized: 'กรุณาเข้าสู่ระบบ', err_server_error: 'เซิร์ฟเวอร์ขัดข้อง',
       mock_banner: 'ข้อมูลตัวอย่าง · Phase 1 เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น — ควร Export JSON เป็นประจำ',
       export_json: 'Export JSON',
       serial_machine: 'Serial เครื่อง', incl_equipment_note: 'ครั้งที่ซ่อมและค่าซ่อมรวมงานซ่อมของอุปกรณ์ส่วนควบด้วย', parent_machine: 'เป็นส่วนควบของเครื่อง', parent_machine_hint: 'สำหรับปั๊มน้ำ/ปั๊มลม: เลือก Serial เครื่องล้างรถที่อุปกรณ์นี้อยู่', equipment_of: 'ส่วนควบของเครื่อง', equipment: 'อุปกรณ์ส่วนควบ', incl_equipment: 'รวมอุปกรณ์ส่วนควบ', err_not_aux: 'ใช้ได้กับปั๊มน้ำ/ปั๊มลมเท่านั้น', an_hero: 'ใน{p} มีงานซ่อม <b>{n} ครั้ง</b> ค่าใช้จ่ายรวม <b>{c}</b> (เฉลี่ยครั้งละ {a}) แต่ละงานใช้เวลาประมาณ <b>{h}</b>', an_hero_nocost: 'ใน{p} มีงานซ่อม <b>{n} ครั้ง</b> แต่ละงานใช้เวลาประมาณ <b>{h}</b>', an_p3: '3 เดือนที่ผ่านมา', an_p6: '6 เดือนที่ผ่านมา', an_p12: '12 เดือนที่ผ่านมา', an_pall: 'ข้อมูลทั้งหมด', an_k_repairs: 'งานซ่อม', an_k_repairs_c: 'จำนวนครั้งที่ช่างเข้าซ่อม', an_k_cost: 'ค่าซ่อมรวม', an_k_cost_c: 'ค่าอะไหล่ (หักของคืน) + ค่าแรง/เดินทาง', an_k_hours: 'เวลาซ่อมเฉลี่ย', an_k_hours_c: 'ต่องาน นับจากเริ่มถึงเสร็จ', an_k_repeat: 'เครื่องที่อะไหล่เสียซ้ำ', an_k_repeat_c: 'อะไหล่ตัวเดิมเปลี่ยนเครื่องเดิมซ้ำ', an_know: 'สิ่งที่ควรรู้', an_todo: 'ควรทำ', an_i1_t: 'รุ่น {m} เสียบ่อยที่สุด', an_i1_d: 'เฉลี่ย {n} ครั้งต่อเครื่อง สาเหตุที่เจอมากสุดคือ “{c}”', an_i1_a: 'วางแผน PM รุ่นนี้ถี่ขึ้น และสำรองอะไหล่ที่ใช้บ่อยไว้', an_i2_t: '{p} เสียซ้ำ', an_i2_d: 'เปลี่ยนซ้ำที่เครื่อง {s} รวม {k} เครื่อง ห่างกันเฉลี่ยแค่ {d} วัน', an_i2_a: 'หาสาเหตุต้นทาง (ลอตเครื่อง/การติดตั้ง/คุณภาพอะไหล่) แทนการเปลี่ยนไปเรื่อย ๆ', an_i3_t: 'เครื่อง {s} ซ่อมบ่อยสุด', an_i3_d: '{b} · ซ่อม {n} ครั้ง ค่าซ่อมรวม {c}', an_i3_a: 'ตรวจสภาพทั้งเครื่อง พิจารณาว่าซ่อมต่อหรือเปลี่ยนคุ้มกว่า', an_trend: 'งานซ่อมแต่ละเดือน', an_trend_h: 'ความสูงของแท่ง = จำนวนงานซ่อม ตัวเลขใต้แท่ง = ค่าซ่อมของเดือนนั้น', an_models_h: 'แท่งยาว = เสียบ่อย คิดเป็นจำนวนครั้งต่อ 1 เครื่อง เพื่อเทียบได้แม้จำนวนเครื่องแต่ละรุ่นไม่เท่ากัน', an_per_unit_lbl: '{n} ครั้ง/เครื่อง', an_units_lbl: '{u} เครื่อง · ซ่อม {n} ครั้ง', an_causes: 'ซ่อมเพราะอะไร', an_causes_h: 'สาเหตุที่ช่างบันทึก เรียงจากเจอบ่อยไปน้อย', an_times: '{n} ครั้ง', an_repeat_h: 'แต่ละจุด = 1 ครั้งที่เปลี่ยนอะไหล่ตัวนี้ในเครื่องเดียวกัน จุดยิ่งชิด = เสียเร็ว', an_repeat_n: 'เปลี่ยน {n} ครั้ง', an_gap_lbl: 'ห่างกันเฉลี่ย {d} วัน', an_no_repeat: 'ยังไม่พบอะไหล่เสียซ้ำในช่วงนี้ 👍', an_top_h: 'เครื่องที่ช่างเข้าซ่อมบ่อยสุด (รวมปั๊มน้ำ/ปั๊มลมของเครื่อง)', an_full: 'ดูตารางข้อมูลเต็ม', an_most_parts: 'อะไหล่ที่เปลี่ยนบ่อย', an_most_parts_h: 'นับจำนวนครั้งที่ถูกเปลี่ยนในงานซ่อม', wash_models: 'รุ่นเครื่องล้าง', aux_models: 'อุปกรณ์ส่วนควบ (ปั๊มน้ำ / ปั๊มลม)', aux_models_h: 'ไม่ใช่รุ่นเครื่อง ติดอยู่ใต้ Serial ของเครื่องล้างแต่ละสาขา', tab_machines: 'เครื่องจักร', tab_machines_short: 'เครื่อง', tab_analysis: 'วิเคราะห์',
@@ -529,7 +533,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       app_sub: 'WAG parts inventory & repair cost',
       role: 'Role', user: 'User',
       role_EN: 'EN (Engineering)', role_TECH: 'Technician', role_AC: 'Accounting (AC)',
-      online_banner: 'Online · data is stored on the server (Neon); everyone sees the same data', syncing: 'Saving…', sync_failed: 'Saving to the server failed; data was reloaded', sync_offline: 'Cannot reach the server; try again', session_expired: 'Session expired; please sign in again', err_busy_try_again: 'Someone saved at the same moment; try again', err_unauthorized: 'Please sign in', err_server_error: 'Server error',
+      export: 'Export', export_pick: 'Choose a file format', export_xlsx_d: 'Opens in Excel / Google Sheets, one sheet per topic; for viewing and reports', export_json_d: 'Full backup of the whole system; can be imported back', export_done: 'File downloaded', sheet_repairs: 'Repairs', branch_name_x: 'Branch name', return_no_x: 'Return no.', credit_x: 'Credit', ref_doc_x: 'Ref. doc', received_by_x: 'Received by', province_x: 'Province', withdraw_count_x: 'Withdrawals', returned_x: 'Returned', net_x: 'Net', parts_cost_x: 'Parts cost', other_cost_x: 'Other cost', online_banner: 'Online · data is stored on the server (Neon); everyone sees the same data', syncing: 'Saving…', sync_failed: 'Saving to the server failed; data was reloaded', sync_offline: 'Cannot reach the server; try again', session_expired: 'Session expired; please sign in again', err_busy_try_again: 'Someone saved at the same moment; try again', err_unauthorized: 'Please sign in', err_server_error: 'Server error',
       mock_banner: 'Sample data · Phase 1 stores data in this browser only — export JSON regularly',
       export_json: 'Export JSON',
       serial_machine: 'Machine serial', incl_equipment_note: 'Repairs and cost include the site equipment under each machine', parent_machine: 'Equipment of machine', parent_machine_hint: 'For a water/air pump: pick the car-wash machine serial it belongs to', equipment_of: 'Equipment of', equipment: 'Site equipment', incl_equipment: 'incl. site equipment', err_not_aux: 'Only for water/air pumps', an_hero: 'In {p} there were <b>{n} repairs</b> costing <b>{c}</b> in total (avg {a} each); a repair takes about <b>{h}</b>', an_hero_nocost: 'In {p} there were <b>{n} repairs</b>; a repair takes about <b>{h}</b>', an_p3: 'the last 3 months', an_p6: 'the last 6 months', an_p12: 'the last 12 months', an_pall: 'all data', an_k_repairs: 'Repairs', an_k_repairs_c: 'times a technician fixed something', an_k_cost: 'Repair cost', an_k_cost_c: 'parts (net of returns) + labour/travel', an_k_hours: 'Avg repair time', an_k_hours_c: 'per repair, start to finish', an_k_repeat: 'Machines with repeat part failures', an_k_repeat_c: 'same part replaced again on the same machine', an_know: 'What to know', an_todo: 'Do', an_i1_t: 'Model {m} fails most', an_i1_d: '{n} repairs per machine on average; most common cause “{c}”', an_i1_a: 'Schedule PM more often for this model and keep its common parts in stock', an_i2_t: '{p} keeps failing', an_i2_d: 'Replaced again on {s} ({k} machine(s)), only {d} days apart on average', an_i2_a: 'Find the root cause (machine lot / installation / part quality) instead of replacing again', an_i3_t: 'Machine {s} is repaired most', an_i3_d: '{b} · {n} repairs, total {c}', an_i3_a: 'Inspect the whole machine; check whether repair or replacement pays off', an_trend: 'Repairs per month', an_trend_h: 'Bar height = number of repairs; number under the bar = that month’s cost', an_models_h: 'Longer bar = fails more, counted per machine so models with different fleet sizes compare fairly', an_per_unit_lbl: '{n} per machine', an_units_lbl: '{u} machines · {n} repairs', an_causes: 'Why we repair', an_causes_h: 'Causes logged by technicians, most common first', an_times: '{n}×', an_repeat_h: 'Each dot = one replacement of this part on the same machine; closer dots = failing sooner', an_repeat_n: 'replaced {n}×', an_gap_lbl: 'avg {d} days apart', an_no_repeat: 'No repeat part failures in this period 👍', an_top_h: 'Machines repaired most (incl. their water/air pump)', an_full: 'Show full data tables', an_most_parts: 'Most-replaced parts', an_most_parts_h: 'times replaced in repairs', wash_models: 'Car-wash machine models', aux_models: 'Site equipment (water / air pump)', aux_models_h: 'Not machine models; each sits under a car-wash machine serial', tab_machines: 'Machines', tab_machines_short: 'Machines', tab_analysis: 'Analysis',
@@ -1785,7 +1789,53 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     return JSON.parse(JSON.stringify(s.getDb()));
   }
 
-  Object.assign(WAG, { sha256, hashPassword, DEFAULT_PASSWORD, ROLE_PERMS, ENUMS, PART_STATUS, CATALOG, SCHEMA_VERSION, COLLECTIONS, createStore, buildMockDb, memoryStorage, localStorageAdapter, monthKey, prevMonthKey, pctChange, round2, parseCsv, toCsv, validateDbShape });
+
+  // ---------- Minimal .xlsx writer (no library, no network): sheets = [{ name, rows: [[header...], [cell...]] }] ----------
+  const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function utf8(str) { return new TextEncoder().encode(str); }
+  /** Store-only ZIP (no compression). files: [{ name, data: Uint8Array }] */
+  function zipStore(files) {
+    const chunks = []; const central = []; let offset = 0;
+    const u16 = v => [v & 0xFF, (v >>> 8) & 0xFF], u32 = v => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF];
+    for (const f of files) {
+      const name = utf8(f.name), crc = crc32(f.data), size = f.data.length;
+      const local = [0x50, 0x4B, 0x03, 0x04, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(size), ...u32(size), ...u16(name.length), ...u16(0)];
+      chunks.push(Uint8Array.from(local), name, f.data);
+      central.push(Uint8Array.from([0x50, 0x4B, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(size), ...u32(size), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), name);
+      offset += local.length + name.length + size;
+    }
+    const cdSize = central.reduce((a, c) => a + c.length, 0);
+    const end = Uint8Array.from([0x50, 0x4B, 0x05, 0x06, ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
+    const all = chunks.concat(central, [end]); const out = new Uint8Array(all.reduce((a, c) => a + c.length, 0)); let o = 0; all.forEach(c => { out.set(c, o); o += c.length; }); return out;
+  }
+  const xmlEsc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  function colName(i) { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function buildXlsx(sheets) {
+    const names = new Set();
+    const safe = sheets.map((sh, i) => { let n = String(sh.name || 'Sheet' + (i + 1)).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet' + (i + 1); while (names.has(n)) n = n.slice(0, 28) + '_' + i; names.add(n); return Object.assign({}, sh, { name: n }); });
+    const sheetXml = sh => {
+      const rows = sh.rows || []; const widths = [];
+      rows.forEach(r => r.forEach((v, c) => { widths[c] = Math.min(60, Math.max(widths[c] || 8, String(v === null || v === undefined ? '' : v).length + 2)); }));
+      const body = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => {
+        const ref = colName(ci) + (ri + 1); const st = ri === 0 ? ' s="1"' : '';
+        if (v === null || v === undefined || v === '') return `<c r="${ref}"${st}/>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${st}><v>${v}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+      }).join('')}</row>`).join('');
+      const cols = widths.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : '';
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${body}</sheetData></worksheet>`;
+    };
+    const files = [
+      { name: '[Content_Types].xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${safe.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+      { name: '_rels/.rels', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: 'xl/workbook.xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${safe.map((sh, i) => `<sheet name="${xmlEsc(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${safe.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${safe.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFC800"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }
+    ].concat(safe.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, text: sheetXml(sh) })));
+    return zipStore(files.map(f => ({ name: f.name, data: utf8(f.text) })));
+  }
+  Object.assign(WAG, { buildXlsx, crc32, sha256, hashPassword, DEFAULT_PASSWORD, ROLE_PERMS, ENUMS, PART_STATUS, CATALOG, SCHEMA_VERSION, COLLECTIONS, createStore, buildMockDb, memoryStorage, localStorageAdapter, monthKey, prevMonthKey, pctChange, round2, parseCsv, toCsv, validateDbShape });
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -2256,6 +2306,13 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       ok(s.setRolePerms({ actor_id: 'U001', perms: { TECH: { view_cost: false } } }).ok); eq(s.canViewCost(tech), false);
       eq(s.getDb().role_perms.length, 3, 'upserted, not duplicated');
     });
+    test('Excel export: valid zip with one sheet per topic, escaped text', () => {
+      eq(WAG.crc32(new TextEncoder().encode('123456789')).toString(16), 'cbf43926', 'crc32');
+      const z = WAG.buildXlsx([{ name: 'อะไหล่', rows: [['a', 'b'], ['x<&>', 2]] }, { name: 'bad:name', rows: [['c']] }]);
+      eq([z[0], z[1], z[2], z[3]], [0x50, 0x4B, 0x03, 0x04], 'zip header');
+      const txt = new TextDecoder().decode(z);
+      ok(txt.includes('xl/worksheets/sheet2.xml') && txt.includes('x&lt;&amp;&gt;') && txt.includes('<v>2</v>') && txt.includes('name="bad name"'), 'content');
+    });
     test('Job link: part fit check against the job machine', () => {
       const now = new Date('2026-12-21T03:00:00Z'); const s = WAG.createStore({ clock: () => now }); s.replaceDb(WAG.buildMockDb(now));
       const m19 = s.getDb().machines.find(m => m.serial_no === 'YGL1901'), m16 = s.getDb().machines.find(m => m.serial_no === 'YGL1602');
@@ -2458,7 +2515,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         <div class="lang" role="group" aria-label="Language"><button class="${ui.lang === 'th' ? 'on' : ''}" data-action="lang" data-v="th">TH</button><button class="${ui.lang === 'en' ? 'on' : ''}" data-action="lang" data-v="en">EN</button></div>
         ${roleTabs(ui.role).includes('settings') ? `<button class="gear ${ui.tab === 'settings' ? 'on' : ''}" data-action="tab" data-v="settings" title="${t('tab_settings')}" aria-label="${t('tab_settings')}">${GEAR_SVG}</button>` : ''}
       </div></div></header>
-      <div class="banner"><div class="banner-in"><span class="dot"></span><span>${t(ONLINE.on ? 'online_banner' : 'mock_banner')}${ONLINE.pending ? ` · ${t('syncing')}` : ''}</span>${ui.role === R.EN ? `<button data-action="export_json">${t('export_json')}</button>` : ''}</div></div>`;
+      <div class="banner"><div class="banner-in"><span class="dot"></span><span>${t(ONLINE.on ? 'online_banner' : 'mock_banner')}${ONLINE.pending ? ` · ${t('syncing')}` : ''}</span>${ui.role === R.EN ? `<button data-action="open_export">⬇ ${t('export')}</button>` : ''}</div></div>`;
   }
   function renderBottomNav() {
     const n = cart().reduce((s, c) => s + c.qty, 0);
@@ -2718,7 +2775,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       body = `<div class="card"><div class="row" style="margin-bottom:10px"><select class="input" style="max-width:360px" data-change="mv_part">${opts(S.listParts({ include_inactive: true }).map(p => p.part_id), ui.mv_part, id => { const p = S.partById(id); return p.sku + ' · ' + partName(p); }, t('all_parts'))}</select><span class="muted small">${t('ledger_hint')}</span></div>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('part')}</th><th>${t('mv_type')}</th><th class="num">${t('qty')}</th><th>${t('ref')}</th><th>${t('by')}</th><th>${t('reason')}</th></tr></thead><tbody>${mv.map(m => { const p = S.partById(m.part_id); const sign = m.type === 'OUT' ? '−' : '+'; return `<tr><td class="nowrap">${fmtDate(m.created_at, true)}</td><td>${esc(p ? p.sku + ' · ' + partName(p) : m.part_id)}</td><td><span class="badge b-mv-${m.type}">${t('mv_' + m.type)}</span></td><td class="num"><b>${sign}${int(m.qty)}</b></td><td class="nowrap">${ref(m)}</td><td>${esc(userName(m.created_by))}</td><td class="small">${esc(m.reason || '')}</td></tr>`; }).join('')}</tbody></table></div></div>`;
     } else if (ui.settings_tab === 'data') body = `<div class="grid g2">
-        <div class="card"><h2>${t('data_backup')}</h2><p class="muted small">${t('data_backup_hint')}</p><div class="row"><button class="btn primary" data-action="export_json">${t('export_json')}</button><label class="btn">${t('import_json')}<input type="file" accept=".json,application/json" data-change="import_json" hidden></label></div>
+        <div class="card"><h2>${t('data_backup')}</h2><p class="muted small">${t('data_backup_hint')}</p><div class="row"><button class="btn primary" data-action="open_export">⬇ ${t('export')}</button><label class="btn">${t('import_json')}<input type="file" accept=".json,application/json" data-change="import_json" hidden></label></div>
           <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn danger" data-action="reset_mock">${t('reset_mock')}</button></div>
         <div class="card"><h2>${t('data_csv')}</h2><div class="row" style="margin-bottom:12px"><button class="btn" data-action="export_requests_csv">${t('export_requests_csv')}</button><button class="btn" data-action="export_parts_csv">${t('export_parts_csv')}</button><button class="btn" data-action="export_returns_csv">${t('export_returns_csv')}</button></div>
           <label class="btn">${t('import_parts_csv')}<input type="file" accept=".csv,text/csv" data-change="import_parts_csv" hidden></label><p class="muted small">${t('import_parts_hint')}</p></div></div>`;
@@ -3052,6 +3109,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     else if (m.type === 'repair') inner = modalRepair(m);
     else if (m.type === 'nl_feed') inner = modalNlFeed();
     else if (m.type === 'part_compat') inner = modalPartCompat(m);
+    else if (m.type === 'export') inner = `<div class="modal sm"><div class="modal-h"><h3>⬇ ${t('export')}</h3><button class="btn ghost sm" data-action="close_modal" aria-label="${t('close')}">✕</button></div><div class="modal-b"><div class="hint" style="margin-bottom:12px">${t('export_pick')}</div>
+      <button class="exp-opt" data-action="export_xlsx"><span class="exp-ic">📊</span><span><b>Excel (.xlsx)</b><span class="muted small">${t('export_xlsx_d')}</span></span></button>
+      <button class="exp-opt" data-action="export_json"><span class="exp-ic">🗂️</span><span><b>JSON</b><span class="muted small">${t('export_json_d')}</span></span></button></div></div>`;
     else if (m.type === 'confirm') inner = `<div class="modal sm"><div class="modal-h"><h3>${t('confirm')}</h3></div><div class="modal-b">${esc(m.message)}</div><div class="modal-f"><button class="btn" data-action="close_modal">${t('cancel')}</button><button class="btn ${m.danger ? 'danger' : 'primary'}" data-action="confirm_yes">${t('confirm')}</button></div></div>`;
     return `<div class="modal-bg" data-action="modal_bg">${inner}</div>`;
   }
@@ -3191,6 +3251,47 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   const stamp = () => new Date().toISOString().slice(0, 10);
+  /** Excel export: one sheet per topic, readable headers in the current language; cost columns only for users who may see cost. */
+  function exportSheets() {
+    const d = S.getDb(); const cost = canCost(); const L = k => t(k);
+    const pById = id => S.partById(id) || {}; const bCode = id => { const b = S.branchById(id); return b ? b.branch_code : ''; }; const bName = id => { const b = S.branchById(id); return b ? b.name : ''; };
+    const dt = iso => (iso ? fmtDate(iso, true) : ''); const num = v => (typeof v === 'number' ? v : (v === null || v === undefined || v === '' ? '' : Number(v)));
+    const withCost = (head, row, costHead, costRow) => cost ? [head.concat(costHead), row.concat(costRow)] : [head, row];
+    const reqById = new Map(d.withdrawal_requests.map(r => [r.request_id, r]));
+    const sheets = [];
+    // Parts
+    { const h = [L('sku'), L('name'), L('category'), L('unit'), L('on_hand'), 'Min', 'Max', L('manufacturer'), 'MPN', L('status')]; const rows = [cost ? h.concat([L('unit_cost')]) : h];
+      d.parts.forEach(p => { const r = [p.sku, partName(p), t('cat_' + p.category), t('unit_' + p.unit), num(p.qty_on_hand), num(p.min_qty), num(p.max_qty), p.manufacturer || '', p.mfr_part_no || '', p.is_active ? t('active') : t('inactive')]; rows.push(cost ? r.concat([num(p.unit_cost)]) : r); });
+      sheets.push({ name: t('tab_parts'), rows }); }
+    // Withdrawals (one row per part line)
+    { const h = [L('req_no'), L('requested_at'), L('branch'), L('branch_name_x'), L('job_type'), L('ticket_no'), L('machine'), L('requested_by'), L('status'), L('decided_by'), L('decided_at'), L('sku'), L('part'), L('qty_requested'), L('qty_approved')];
+      const rows = [cost ? h.concat([L('unit_cost'), L('line_cost')]) : h];
+      d.request_items.forEach(i => { const r = reqById.get(i.request_id); if (!r) return; const p = pById(i.part_id); const m = r.machine_id ? S.machineById(r.machine_id) : null;
+        const row = [r.request_no, dt(r.requested_at), bCode(r.branch_id), bName(r.branch_id), t('job_' + r.job_type), r.ticket_no, m ? m.serial_no : '', userName(r.requested_by), t('status_' + r.status), r.decided_by ? userName(r.decided_by) : '', dt(r.decided_at), p.sku || '', partName(p), num(i.qty_requested), num(i.qty_approved)];
+        rows.push(cost ? row.concat([num(i.unit_cost_snapshot), num(i.line_cost)]) : row); });
+      sheets.push({ name: t('tab_requests'), rows }); }
+    // Returns
+    { const h = [L('return_no_x'), L('date'), L('req_no'), L('branch'), L('sku'), L('part'), L('qty'), L('reason'), L('status'), L('requested_by')]; const rows = [cost ? h.concat([L('credit_x')]) : h];
+      d.part_returns.forEach(x => { const r = reqById.get(x.request_id) || {}; const p = pById(x.part_id); const row = [x.return_no, dt(x.returned_at), r.request_no || '', bCode(r.branch_id), p.sku || '', partName(p), num(x.qty), x.reason, t('status_' + x.status), userName(x.returned_by)]; rows.push(cost ? row.concat([num(x.credit_cost)]) : row); });
+      sheets.push({ name: t('tab_returns'), rows }); }
+    // Stock in
+    { const h = [L('date'), L('sku'), L('part'), L('qty'), L('ref_doc_x'), L('received_by_x'), L('note')]; const rows = [cost ? h.concat([L('unit_cost')]) : h];
+      d.stock_ins.forEach(x => { const p = pById(x.part_id); const row = [dt(x.received_at), p.sku || '', partName(p), num(x.qty), x.ref_doc || '', userName(x.received_by), x.note || '']; rows.push(cost ? row.concat([num(x.unit_cost)]) : row); });
+      sheets.push({ name: t('st_stock_in'), rows }); }
+    // Branch totals
+    if (cost) { const rows = [[L('branch'), L('branch_name_x'), L('province_x'), L('withdraw_count_x'), L('total_cost'), L('returned_x'), L('net_x')]];
+      S.branchSummaries().forEach(x => rows.push([x.branch.branch_code, x.branch.name, x.branch.province || '', num(x.count), num(x.total), num(x.returned_total), num(x.net_total)]));
+      sheets.push({ name: t('tab_branches'), rows }); }
+    // Machines
+    { const rows = [[L('branch'), L('branch_name_x'), 'Serial no.', L('model'), L('lot_no'), L('machine_type'), L('equipment_of'), L('installed_at')]];
+      d.machines.forEach(m => { const md = S.modelById(m.model_id) || {}; const par = m.parent_machine_id ? S.machineById(m.parent_machine_id) : null; rows.push([bCode(m.branch_id), bName(m.branch_id), m.serial_no, md.model_code || '', m.lot_no || '', t('mt_' + md.machine_type), par ? par.serial_no : '', m.installed_at || '']); });
+      sheets.push({ name: t('tab_machines'), rows }); }
+    // Repairs
+    { const h = [L('repair_no'), L('date'), L('branch'), L('machine'), 'Ticket', L('symptom'), L('cause'), L('responsible'), L('duration')]; const rows = [cost ? h.concat([L('parts_cost_x'), L('other_cost_x'), L('repair_cost_total')]) : h];
+      S.repairs({}).forEach(x => { const r = x.repair; const row = [r.repair_no, dt(r.started_at), bCode(r.branch_id), x.machine ? x.machine.serial_no : '', r.ticket_no || '', r.symptom, r.cause, userName(r.technician_id), num(x.duration_h)]; rows.push(cost ? row.concat([num(x.parts_cost), num(x.other_cost), num(x.total_cost)]) : row); });
+      sheets.push({ name: t('sheet_repairs'), rows }); }
+    return sheets;
+  }
 
   // =====================================================================
   // Events (delegated)
@@ -3274,6 +3375,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     close_modal: () => { ui.modal = null; render(); },
     modal_bg: (el, ev) => { if (ev.target === el) { ui.modal = null; render(); } },
     confirm_yes: () => { const fn = ui.modal && ui.modal.onYes; ui.modal = null; if (fn) fn(); render(); },
+    open_export: () => { ui.modal = { type: 'export' }; render(); },
+    export_xlsx: () => { download(`wag-parts-${stamp()}.xlsx`, WAG.buildXlsx(exportSheets()), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); ui.modal = null; toast(t('export_done')); render(); },
     export_json: () => download(`wag-parts-backup-${stamp()}.json`, S.exportJSON(), 'application/json'),
     export_requests_csv: () => download(`wag-withdrawals-${stamp()}.csv`, '\uFEFF' + S.exportRequestsCSV(), 'text/csv;charset=utf-8'),
     export_parts_csv: () => download(`wag-parts-${stamp()}.csv`, '\uFEFF' + S.exportPartsCSV(), 'text/csv;charset=utf-8'),

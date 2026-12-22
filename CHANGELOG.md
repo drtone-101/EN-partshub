@@ -1,5 +1,8 @@
 # Changelog — WAG Parts Inventory
 
+## v2.1.0 — 2026-12-22
+- **Export** (user asked): the "Export JSON" button is now one **Export** button (top bar and Settings → data). It asks which format: **Excel (.xlsx)** with one sheet per topic (parts, withdrawals per line, returns, stock-in, branch totals, machines, repairs; headers in the current language; cost columns only for users who may see cost) or **JSON** (full backup for Import). The .xlsx is built in the page with no library or network call.
+
 ## v2.0.0 — 2026-12-22 (Phase 2: online)
 - **Online mode** (user asked: Neon database + Vercel). When served with the `/api` backend, data lives in Neon Postgres and everyone sees the same data. Opening `public/index.html` as a file (or adding `?local`) still runs the Phase 1 local mode.
 - Server runs the same DOM-free core as the browser (`lib/core.js` loads the `i18n` + `core` script blocks), so every save goes through the same validation and business rules. The browser saves optimistically and the server's result wins.
