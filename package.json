@@ -1,0 +1,13 @@
+{
+  "name": "en-partshub",
+  "private": true,
+  "version": "2.0.0",
+  "description": "WAG parts inventory + repair cost (EN)",
+  "scripts": {
+    "test": "node tools/run-tests.js public/index.html && node tools/api-test.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,5 +1,13 @@
 # Changelog — WAG Parts Inventory
 
+## v2.0.0 — 2026-12-22 (Phase 2: online)
+- **Online mode** (user asked: Neon database + Vercel). When served with the `/api` backend, data lives in Neon Postgres and everyone sees the same data. Opening `public/index.html` as a file (or adding `?local`) still runs the Phase 1 local mode.
+- Server runs the same DOM-free core as the browser (`lib/core.js` loads the `i18n` + `core` script blocks), so every save goes through the same validation and business rules. The browser saves optimistically and the server's result wins.
+- Security moved server-side: signed HttpOnly session cookie (`SESSION_SECRET`), login checked on the server, `actor_id` always set from the session, role checks enforced by the core on the server, CSRF header check, op allow-list. Downloads never include password hashes; cost fields are removed for users who may not see cost.
+- Sample password `1234` is not used online: seeded users get `SEED_PASSWORD`; a reset or JSON import keeps existing passwords.
+- Storage: one versioned JSON document (`app_state`) with compare-and-swap writes and an `op_log` audit table. Normalised tables are a later step.
+- Files: `api/session.js`, `api/data.js`, `api/op.js`, `lib/*`, `vercel.json`, `package.json`; `index.html` moved to `public/`. Tests: `npm test` (53 core + 13 API). `tools/dev-server.js` runs it locally with an in-memory DB.
+
 ## v1.3.0 — 2026-12-22
 - **Machines per branch** (user asked; extension to PRD §11, schema_version 4): machine models (code, name, manufacturer, type) and machines (branch, model, serial no., lot, position, install date). New top tab "เครื่องจักร" (EN/AC/TECH) with machine list, machine page (repair timeline + parts that fit it) and models list; branch page lists its machines. Header tabs now always sit on their own row.
 - **Repair log**: symptom, cause, parts replaced, cost, responsible person, start/finish (duration). Parts and cost come from a linked approved withdrawal of the same branch (net of confirmed returns) plus other cost (labour/travel). EN logs any repair; a technician logs/edits only their own; AC read-only.
