@@ -1,5 +1,9 @@
 # Changelog — WAG Parts Inventory
 
+## v2.2.0 — 2026-12-22
+- **Add new roles** (user asked, for other departments): Settings → สิทธิ์ตาม Role → "Role เพิ่มเติม". EN names the role and picks its base: view only (like AC) or can request parts (like TECH). The role gets its own column in the access table (starts from the base's defaults) and can be given to users. A role cannot be switched off while active users still have it. Schema v7 adds `custom_roles`; new op `saveRole` (EN only, also on the server allow-list).
+- **Dashboard top cards** now fill the row evenly whatever the number of cards (AC sees 3, EN 4, a role without cost 2).
+
 ## v2.1.0 — 2026-12-22
 - **Export** (user asked): the "Export JSON" button is now one **Export** button (top bar and Settings → data). It asks which format: **Excel (.xlsx)** with one sheet per topic (parts, withdrawals per line, returns, stock-in, branch totals, machines, repairs; headers in the current language; cost columns only for users who may see cost) or **JSON** (full backup for Import). The .xlsx is built in the page with no library or network call.
 

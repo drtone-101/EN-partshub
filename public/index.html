@@ -76,6 +76,7 @@ a { color: inherit; }
 .card h2 .chips { max-width: 100%; }
 .grid { display: grid; gap: 16px; }
 .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-kpi { grid-template-columns: repeat(var(--kpi-n, 4), minmax(0, 1fr)); }
 .b-nl { background: #FFF2C2; color: #6b4a00; border: 1px solid #F5C400; }
 .mlist { display: grid; gap: 10px; }
 .perm-c { text-align: center; width: 140px; }
@@ -188,7 +189,7 @@ a { color: inherit; }
 @media (max-width: 700px) { .g-fill { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-fill .kpi .val { font-size: 22px; } }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g-dash { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-@media (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g2, .g-dash { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .g-kpi { grid-template-columns: repeat(2, minmax(0,1fr)); } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g2, .g-dash { grid-template-columns: minmax(0, 1fr); } }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -434,8 +435,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       app_sub: 'คลังอะไหล่และต้นทุนซ่อม WAG',
       role: 'บทบาท', user: 'ผู้ใช้',
       role_EN: 'EN (วิศวะ)', role_TECH: 'ช่าง', role_AC: 'บัญชี (AC)',
-      export: 'Export', export_pick: 'เลือกรูปแบบไฟล์ที่ต้องการ', export_xlsx_d: 'เปิดใน Excel / Google Sheets ได้ แยกชีตตามหัวข้อ เหมาะกับดูหรือทำรายงาน', export_json_d: 'สำรองข้อมูลทั้งระบบ ใช้ Import กลับเข้าระบบได้', export_done: 'ดาวน์โหลดไฟล์แล้ว', sheet_repairs: 'ประวัติซ่อม', branch_name_x: 'ชื่อสาขา', return_no_x: 'เลขที่คืน', credit_x: 'มูลค่าคืน', ref_doc_x: 'เลขเอกสาร', received_by_x: 'ผู้รับเข้า', province_x: 'จังหวัด', withdraw_count_x: 'จำนวนครั้งที่เบิก', returned_x: 'คืนแล้ว', net_x: 'สุทธิ', parts_cost_x: 'ค่าอะไหล่', other_cost_x: 'ค่าใช้จ่ายอื่น', online_banner: 'ออนไลน์ · ข้อมูลเก็บบนเซิร์ฟเวอร์ (Neon) ทุกคนเห็นชุดเดียวกัน', syncing: 'กำลังบันทึก…', sync_failed: 'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ข้อมูลถูกโหลดใหม่', sync_offline: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง', session_expired: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่', err_busy_try_again: 'มีคนบันทึกพร้อมกัน ลองอีกครั้ง', err_unauthorized: 'กรุณาเข้าสู่ระบบ', err_server_error: 'เซิร์ฟเวอร์ขัดข้อง',
-      mock_banner: 'ข้อมูลตัวอย่าง · Phase 1 เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น — ควร Export JSON เป็นประจำ',
+      export: 'Export', role_base: 'สิทธิ์พื้นฐาน', role_base_AC: 'ดูอย่างเดียว (แบบบัญชี)', role_base_TECH: 'เบิกอะไหล่ได้ (แบบช่าง)', role_base_d_AC: 'ดูข้อมูลได้ แก้ไขหรือเบิกไม่ได้ เหมาะกับแผนกอื่นที่อยากติดตาม', role_base_d_TECH: 'เบิก/คืนอะไหล่ได้ ใช้หน้าจอมือถือแบบช่าง', role_users: 'ผู้ใช้', role_none: 'ยังไม่มี Role ที่เพิ่มเอง', roles_custom: 'Role เพิ่มเติม (แผนกอื่น)', roles_hint: 'เพิ่ม Role ใหม่ได้เมื่อมีแผนกอื่นมาเกี่ยว แล้วติ๊กสิทธิ์ในตารางด้านบน และกำหนด Role ให้ผู้ใช้ในแท็บผู้ใช้', role_add: 'เพิ่ม Role', role_edit: 'แก้ไข Role', role_name: 'ชื่อ Role', role_name_ph: 'เช่น จัดซื้อ, ผู้จัดการสาขา', role_after: 'บันทึกแล้ว Role นี้จะเป็นคอลัมน์ใหม่ในตารางสิทธิ์ เริ่มจากสิทธิ์ตั้งต้นของแบบที่เลือก', err_role_in_use: 'ยังมีผู้ใช้ที่ใช้ Role นี้อยู่ ย้ายผู้ใช้ก่อนปิด', err_too_long: 'ยาวเกินไป', export_pick: 'เลือกรูปแบบไฟล์ที่ต้องการ', export_xlsx_d: 'เปิดใน Excel / Google Sheets ได้ แยกชีตตามหัวข้อ เหมาะกับดูหรือทำรายงาน', export_json_d: 'สำรองข้อมูลทั้งระบบ ใช้ Import กลับเข้าระบบได้', export_done: 'ดาวน์โหลดไฟล์แล้ว', sheet_repairs: 'ประวัติซ่อม', branch_name_x: 'ชื่อสาขา', return_no_x: 'เลขที่คืน', credit_x: 'มูลค่าคืน', ref_doc_x: 'เลขเอกสาร', received_by_x: 'ผู้รับเข้า', province_x: 'จังหวัด', withdraw_count_x: 'จำนวนครั้งที่เบิก', returned_x: 'คืนแล้ว', net_x: 'สุทธิ', parts_cost_x: 'ค่าอะไหล่', other_cost_x: 'ค่าใช้จ่ายอื่น', online_banner: 'ออนไลน์ · ข้อมูลเก็บบนเซิร์ฟเวอร์ (Neon) ทุกคนเห็นชุดเดียวกัน', syncing: 'กำลังบันทึก…', sync_failed: 'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ข้อมูลถูกโหลดใหม่', sync_offline: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง', session_expired: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่', err_busy_try_again: 'มีคนบันทึกพร้อมกัน ลองอีกครั้ง', err_unauthorized: 'กรุณาเข้าสู่ระบบ', err_server_error: 'เซิร์ฟเวอร์ขัดข้อง',
+      mock_banner: 'ข้อมูลตัวอย่าง · Phase 1 เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น — ควร Export สำรองข้อมูลเป็นประจำ',
       export_json: 'Export JSON',
       serial_machine: 'Serial เครื่อง', incl_equipment_note: 'ครั้งที่ซ่อมและค่าซ่อมรวมงานซ่อมของอุปกรณ์ส่วนควบด้วย', parent_machine: 'เป็นส่วนควบของเครื่อง', parent_machine_hint: 'สำหรับปั๊มน้ำ/ปั๊มลม: เลือก Serial เครื่องล้างรถที่อุปกรณ์นี้อยู่', equipment_of: 'ส่วนควบของเครื่อง', equipment: 'อุปกรณ์ส่วนควบ', incl_equipment: 'รวมอุปกรณ์ส่วนควบ', err_not_aux: 'ใช้ได้กับปั๊มน้ำ/ปั๊มลมเท่านั้น', an_hero: 'ใน{p} มีงานซ่อม <b>{n} ครั้ง</b> ค่าใช้จ่ายรวม <b>{c}</b> (เฉลี่ยครั้งละ {a}) แต่ละงานใช้เวลาประมาณ <b>{h}</b>', an_hero_nocost: 'ใน{p} มีงานซ่อม <b>{n} ครั้ง</b> แต่ละงานใช้เวลาประมาณ <b>{h}</b>', an_p3: '3 เดือนที่ผ่านมา', an_p6: '6 เดือนที่ผ่านมา', an_p12: '12 เดือนที่ผ่านมา', an_pall: 'ข้อมูลทั้งหมด', an_k_repairs: 'งานซ่อม', an_k_repairs_c: 'จำนวนครั้งที่ช่างเข้าซ่อม', an_k_cost: 'ค่าซ่อมรวม', an_k_cost_c: 'ค่าอะไหล่ (หักของคืน) + ค่าแรง/เดินทาง', an_k_hours: 'เวลาซ่อมเฉลี่ย', an_k_hours_c: 'ต่องาน นับจากเริ่มถึงเสร็จ', an_k_repeat: 'เครื่องที่อะไหล่เสียซ้ำ', an_k_repeat_c: 'อะไหล่ตัวเดิมเปลี่ยนเครื่องเดิมซ้ำ', an_know: 'สิ่งที่ควรรู้', an_todo: 'ควรทำ', an_i1_t: 'รุ่น {m} เสียบ่อยที่สุด', an_i1_d: 'เฉลี่ย {n} ครั้งต่อเครื่อง สาเหตุที่เจอมากสุดคือ “{c}”', an_i1_a: 'วางแผน PM รุ่นนี้ถี่ขึ้น และสำรองอะไหล่ที่ใช้บ่อยไว้', an_i2_t: '{p} เสียซ้ำ', an_i2_d: 'เปลี่ยนซ้ำที่เครื่อง {s} รวม {k} เครื่อง ห่างกันเฉลี่ยแค่ {d} วัน', an_i2_a: 'หาสาเหตุต้นทาง (ลอตเครื่อง/การติดตั้ง/คุณภาพอะไหล่) แทนการเปลี่ยนไปเรื่อย ๆ', an_i3_t: 'เครื่อง {s} ซ่อมบ่อยสุด', an_i3_d: '{b} · ซ่อม {n} ครั้ง ค่าซ่อมรวม {c}', an_i3_a: 'ตรวจสภาพทั้งเครื่อง พิจารณาว่าซ่อมต่อหรือเปลี่ยนคุ้มกว่า', an_trend: 'งานซ่อมแต่ละเดือน', an_trend_h: 'ความสูงของแท่ง = จำนวนงานซ่อม ตัวเลขใต้แท่ง = ค่าซ่อมของเดือนนั้น', an_models_h: 'แท่งยาว = เสียบ่อย คิดเป็นจำนวนครั้งต่อ 1 เครื่อง เพื่อเทียบได้แม้จำนวนเครื่องแต่ละรุ่นไม่เท่ากัน', an_per_unit_lbl: '{n} ครั้ง/เครื่อง', an_units_lbl: '{u} เครื่อง · ซ่อม {n} ครั้ง', an_causes: 'ซ่อมเพราะอะไร', an_causes_h: 'สาเหตุที่ช่างบันทึก เรียงจากเจอบ่อยไปน้อย', an_times: '{n} ครั้ง', an_repeat_h: 'แต่ละจุด = 1 ครั้งที่เปลี่ยนอะไหล่ตัวนี้ในเครื่องเดียวกัน จุดยิ่งชิด = เสียเร็ว', an_repeat_n: 'เปลี่ยน {n} ครั้ง', an_gap_lbl: 'ห่างกันเฉลี่ย {d} วัน', an_no_repeat: 'ยังไม่พบอะไหล่เสียซ้ำในช่วงนี้ 👍', an_top_h: 'เครื่องที่ช่างเข้าซ่อมบ่อยสุด (รวมปั๊มน้ำ/ปั๊มลมของเครื่อง)', an_full: 'ดูตารางข้อมูลเต็ม', an_most_parts: 'อะไหล่ที่เปลี่ยนบ่อย', an_most_parts_h: 'นับจำนวนครั้งที่ถูกเปลี่ยนในงานซ่อม', wash_models: 'รุ่นเครื่องล้าง', aux_models: 'อุปกรณ์ส่วนควบ (ปั๊มน้ำ / ปั๊มลม)', aux_models_h: 'ไม่ใช่รุ่นเครื่อง ติดอยู่ใต้ Serial ของเครื่องล้างแต่ละสาขา', tab_machines: 'เครื่องจักร', tab_machines_short: 'เครื่อง', tab_analysis: 'วิเคราะห์',
       mc_sub_machines: 'เครื่องจักร', mc_sub_repairs: 'ประวัติซ่อม', mc_sub_models: 'รุ่นเครื่อง',
@@ -514,7 +515,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       reset_mock: 'รีเซ็ตเป็นข้อมูลตัวอย่าง', reset_confirm: 'ข้อมูลทั้งหมดในเบราว์เซอร์นี้จะถูกแทนที่ด้วยข้อมูลตัวอย่าง ต้องการทำต่อหรือไม่?', reset_ok: 'รีเซ็ตข้อมูลตัวอย่างแล้ว',
       import_confirm: 'ข้อมูลทั้งหมดในเบราว์เซอร์นี้จะถูกแทนที่ด้วยไฟล์ "{name}" ต้องการทำต่อหรือไม่?', import_ok: 'Import สำเร็จ', import_bad: 'ไฟล์ไม่ถูกต้อง: {why}',
       import_csv_ok: 'Import CSV สำเร็จ: เพิ่ม {c} · แก้ {u}', import_csv_bad: 'Import ไม่สำเร็จ ไม่มีการเปลี่ยนแปลง — {n} แถวผิด (แถวแรก: แถว {row} {why})',
-      confirm: 'ยืนยัน', role_label: 'บทบาท', ro_note: 'บัญชีดูได้อย่างเดียว',
+      confirm: 'ยืนยัน', role_label: 'บทบาท', ro_note: 'ดูได้อย่างเดียว',
       phase_note: 'Phase 1: ข้อมูลไม่ข้ามเครื่อง (ช่างมือถือ ↔ EN คอม) — ใช้สาธิต flow โดยสลับบทบาทบนเครื่องเดียว',
       tab_returns: 'คืนอะไหล่', returns_title: 'คืนอะไหล่ที่ไม่ได้ใช้', new_return: '+ แจ้งคืนอะไหล่', return_part: 'คืนอะไหล่', ret_no: 'เลขใบคืน', returned_at: 'วันที่แจ้งคืน', returned_by: 'ผู้คืน',
       return_line: 'เลือกรายการที่เบิกไป', select_line: '— เลือกใบเบิก / อะไหล่ —', returnable: 'คืนได้ {n}', return_reason: 'เหตุผลที่คืน', return_reason_ph: 'เช่น เบิกเผื่อไว้แต่ไม่ได้ใช้ / กล่องยังไม่แกะ',
@@ -533,7 +534,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       app_sub: 'WAG parts inventory & repair cost',
       role: 'Role', user: 'User',
       role_EN: 'EN (Engineering)', role_TECH: 'Technician', role_AC: 'Accounting (AC)',
-      export: 'Export', export_pick: 'Choose a file format', export_xlsx_d: 'Opens in Excel / Google Sheets, one sheet per topic; for viewing and reports', export_json_d: 'Full backup of the whole system; can be imported back', export_done: 'File downloaded', sheet_repairs: 'Repairs', branch_name_x: 'Branch name', return_no_x: 'Return no.', credit_x: 'Credit', ref_doc_x: 'Ref. doc', received_by_x: 'Received by', province_x: 'Province', withdraw_count_x: 'Withdrawals', returned_x: 'Returned', net_x: 'Net', parts_cost_x: 'Parts cost', other_cost_x: 'Other cost', online_banner: 'Online · data is stored on the server (Neon); everyone sees the same data', syncing: 'Saving…', sync_failed: 'Saving to the server failed; data was reloaded', sync_offline: 'Cannot reach the server; try again', session_expired: 'Session expired; please sign in again', err_busy_try_again: 'Someone saved at the same moment; try again', err_unauthorized: 'Please sign in', err_server_error: 'Server error',
+      export: 'Export', role_base: 'Base access', role_base_AC: 'View only (like Accounting)', role_base_TECH: 'Can request parts (like Technician)', role_base_d_AC: 'Can view data, cannot edit or request; for other departments that follow along', role_base_d_TECH: 'Can request/return parts, uses the technician mobile screens', role_users: 'Users', role_none: 'No added roles yet', roles_custom: 'Added roles (other departments)', roles_hint: 'Add a role when another department joins, tick its access in the table above, then give it to users in the Users tab', role_add: 'Add role', role_edit: 'Edit role', role_name: 'Role name', role_name_ph: 'e.g. Purchasing, Branch manager', role_after: 'After saving, the role gets its own column in the access table, starting from the defaults of the chosen base', err_role_in_use: 'Active users still have this role; move them first', err_too_long: 'Too long', export_pick: 'Choose a file format', export_xlsx_d: 'Opens in Excel / Google Sheets, one sheet per topic; for viewing and reports', export_json_d: 'Full backup of the whole system; can be imported back', export_done: 'File downloaded', sheet_repairs: 'Repairs', branch_name_x: 'Branch name', return_no_x: 'Return no.', credit_x: 'Credit', ref_doc_x: 'Ref. doc', received_by_x: 'Received by', province_x: 'Province', withdraw_count_x: 'Withdrawals', returned_x: 'Returned', net_x: 'Net', parts_cost_x: 'Parts cost', other_cost_x: 'Other cost', online_banner: 'Online · data is stored on the server (Neon); everyone sees the same data', syncing: 'Saving…', sync_failed: 'Saving to the server failed; data was reloaded', sync_offline: 'Cannot reach the server; try again', session_expired: 'Session expired; please sign in again', err_busy_try_again: 'Someone saved at the same moment; try again', err_unauthorized: 'Please sign in', err_server_error: 'Server error',
       mock_banner: 'Sample data · Phase 1 stores data in this browser only — export JSON regularly',
       export_json: 'Export JSON',
       serial_machine: 'Machine serial', incl_equipment_note: 'Repairs and cost include the site equipment under each machine', parent_machine: 'Equipment of machine', parent_machine_hint: 'For a water/air pump: pick the car-wash machine serial it belongs to', equipment_of: 'Equipment of', equipment: 'Site equipment', incl_equipment: 'incl. site equipment', err_not_aux: 'Only for water/air pumps', an_hero: 'In {p} there were <b>{n} repairs</b> costing <b>{c}</b> in total (avg {a} each); a repair takes about <b>{h}</b>', an_hero_nocost: 'In {p} there were <b>{n} repairs</b>; a repair takes about <b>{h}</b>', an_p3: 'the last 3 months', an_p6: 'the last 6 months', an_p12: 'the last 12 months', an_pall: 'all data', an_k_repairs: 'Repairs', an_k_repairs_c: 'times a technician fixed something', an_k_cost: 'Repair cost', an_k_cost_c: 'parts (net of returns) + labour/travel', an_k_hours: 'Avg repair time', an_k_hours_c: 'per repair, start to finish', an_k_repeat: 'Machines with repeat part failures', an_k_repeat_c: 'same part replaced again on the same machine', an_know: 'What to know', an_todo: 'Do', an_i1_t: 'Model {m} fails most', an_i1_d: '{n} repairs per machine on average; most common cause “{c}”', an_i1_a: 'Schedule PM more often for this model and keep its common parts in stock', an_i2_t: '{p} keeps failing', an_i2_d: 'Replaced again on {s} ({k} machine(s)), only {d} days apart on average', an_i2_a: 'Find the root cause (machine lot / installation / part quality) instead of replacing again', an_i3_t: 'Machine {s} is repaired most', an_i3_d: '{b} · {n} repairs, total {c}', an_i3_a: 'Inspect the whole machine; check whether repair or replacement pays off', an_trend: 'Repairs per month', an_trend_h: 'Bar height = number of repairs; number under the bar = that month’s cost', an_models_h: 'Longer bar = fails more, counted per machine so models with different fleet sizes compare fairly', an_per_unit_lbl: '{n} per machine', an_units_lbl: '{u} machines · {n} repairs', an_causes: 'Why we repair', an_causes_h: 'Causes logged by technicians, most common first', an_times: '{n}×', an_repeat_h: 'Each dot = one replacement of this part on the same machine; closer dots = failing sooner', an_repeat_n: 'replaced {n}×', an_gap_lbl: 'avg {d} days apart', an_no_repeat: 'No repeat part failures in this period 👍', an_top_h: 'Machines repaired most (incl. their water/air pump)', an_full: 'Show full data tables', an_most_parts: 'Most-replaced parts', an_most_parts_h: 'times replaced in repairs', wash_models: 'Car-wash machine models', aux_models: 'Site equipment (water / air pump)', aux_models_h: 'Not machine models; each sits under a car-wash machine serial', tab_machines: 'Machines', tab_machines_short: 'Machines', tab_analysis: 'Analysis',
@@ -666,7 +667,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   const R = ENUMS.role, ST = ENUMS.request_status, MV = ENUMS.movement_type;
   const vals = o => Object.values(o);
 
-  const SCHEMA_VERSION = 6; // v2 adds part_returns (FR-13); v3 adds login fields on user; v4 adds machines, repair log, part compatibility; v5 adds machine_id on withdrawal requests (job link); v6 adds role_perms (what TECH / AC may see)
+  const SCHEMA_VERSION = 7; // v7 adds custom_roles (EN-made roles for other departments); // v2 adds part_returns (FR-13); v3 adds login fields on user; v4 adds machines, repair log, part compatibility; v5 adds machine_id on withdrawal requests (job link); v6 adds role_perms (what TECH / AC may see)
   const APP_TAG = 'wag-parts-inventory';
   const COLLECTIONS = {
     parts: { id: 'part_id', prefix: 'P', pad: 4, fields: ['part_id', 'sku', 'name_th', 'name_en', 'category', 'unit', 'unit_cost', 'qty_on_hand', 'min_qty', 'max_qty', 'is_active', 'updated_at', 'manufacturer', 'mfr_part_no'] }, // manufacturer + mfr_part_no: v4 extension
@@ -684,6 +685,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     part_compat: { id: 'compat_id', prefix: 'PC', pad: 5, fields: ['compat_id', 'part_id', 'model_id', 'lot_no', 'note'] }, // lot_no '' = every lot
     part_substitutes: { id: 'sub_id', prefix: 'PS', pad: 4, fields: ['sub_id', 'part_id', 'substitute_part_id', 'note'] },
     repair_logs: { id: 'repair_id', prefix: 'RP', pad: 5, fields: ['repair_id', 'repair_no', 'machine_id', 'branch_id', 'ticket_no', 'source', 'symptom', 'cause', 'request_id', 'other_cost', 'technician_id', 'started_at', 'finished_at', 'note', 'created_by', 'created_at'] },
+    custom_roles: { id: 'role_id', prefix: 'CR', pad: 3, fields: ['role_id', 'name', 'base_role', 'is_active'] },
     role_perms: { id: 'perm_id', prefix: 'RL', pad: 3, fields: ['perm_id', 'role', 'perm_key', 'allowed'] } // EN-set visibility per role (extension to PRD)
   };
   /**
@@ -700,7 +702,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     if (!d || typeof d !== 'object') return d;
     const c = Object.assign({}, d);
     if (!('part_returns' in c)) c.part_returns = [];
-    ['machine_models', 'machines', 'part_compat', 'part_substitutes', 'repair_logs', 'role_perms'].forEach(k => { if (!(k in c)) c[k] = []; });
+    ['machine_models', 'machines', 'part_compat', 'part_substitutes', 'repair_logs', 'role_perms', 'custom_roles'].forEach(k => { if (!(k in c)) c[k] = []; });
     c.machines = c.machines.map(m => (m && typeof m === 'object' && !('parent_machine_id' in m) ? Object.assign({ parent_machine_id: null }, m) : m));
     if (Array.isArray(c.withdrawal_requests)) c.withdrawal_requests = c.withdrawal_requests.map(r => (r && typeof r === 'object' && !('machine_id' in r) ? Object.assign({ machine_id: null }, r) : r));
     if (Array.isArray(c.parts)) c.parts = c.parts.map(p => (p && typeof p === 'object' && !('mfr_part_no' in p) ? Object.assign({ manufacturer: '', mfr_part_no: '' }, p) : p));
@@ -769,7 +771,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         ids.add(rec[spec.id]);
       }
     }
-    if (db.users.some(u => !vals(R).includes(u.role))) return 'users.role invalid';
+    if (db.users.some(u => !vals(R).includes(u.role) && !db.custom_roles.some(c => c.role_id === u.role))) return 'users.role invalid';
     { const names = db.users.map(u => String(u.username).toLowerCase()); if (new Set(names).size !== names.length) return 'users.username duplicate'; }
     if (db.withdrawal_requests.some(r => !vals(ST).includes(r.status))) return 'withdrawal_requests.status invalid';
     if (db.withdrawal_requests.some(r => !vals(ENUMS.job_type).includes(r.job_type))) return 'withdrawal_requests.job_type invalid';
@@ -853,25 +855,45 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     function actor(id, roles) {
       const u = userById(id);
       if (!u || !u.is_active) fail('forbidden');
-      if (roles && !roles.includes(u.role)) fail('forbidden');
+      if (roles && !roles.includes(roleKind(u.role))) fail('forbidden');
       return u;
     }
 
     // ---- Permissions (BR-01..03) ----
-    function canViewCost(user) { if (!user) return false; if (user.role === R.EN) return true; return roleCan(user.role, 'view_cost') || (user.role === R.TECH && user.can_view_cost === true); }
+    function canViewCost(user) { if (!user) return false; if (user.role === R.EN) return true; return roleCan(user.role, 'view_cost') || (roleKind(user.role) === R.TECH && user.can_view_cost === true); }
     /** Role-level visibility (tabs + cost). EN: everything; locked keys: always; else EN's choice or the default. */
     function roleCan(role, key) {
-      if (role === R.EN) return true; const def = ROLE_PERMS[role]; if (!def) return false;
+      if (role === R.EN) return true; const def = ROLE_PERMS[roleKind(role)]; if (!def) return false;
       if (def.locked.includes(key)) return true; if (!(key in def.optional)) return false;
       const row = db.role_perms.find(x => x.role === role && x.perm_key === key);
       return row ? row.allowed === true : def.optional[key];
     }
-    function rolePerms() { const out = {}; Object.keys(ROLE_PERMS).forEach(r => { out[r] = {}; ROLE_PERMS[r].locked.concat(Object.keys(ROLE_PERMS[r].optional)).forEach(k => { out[r][k] = roleCan(r, k); }); }); return out; }
+    function rolePerms() { const out = {}; permRoles().forEach(r => { const def = ROLE_PERMS[roleKind(r)]; out[r] = {}; def.locked.concat(Object.keys(def.optional)).forEach(k => { out[r][k] = roleCan(r, k); }); }); return out; }
+    /** Custom roles: EN adds a role for another department. It works like its base role (TECH = can request parts, AC = view only); EN ticks what it sees. */
+    const customRole = id => db.custom_roles.find(c => c.role_id === id) || null;
+    function roleKind(role) { if (vals(R).includes(role)) return role; const c = customRole(role); return c ? c.base_role : null; }
+    const customRoles = () => db.custom_roles.slice();
+    /** Roles EN can set permissions for: TECH, AC, then active custom roles. */
+    const permRoles = () => [R.TECH, R.AC].concat(db.custom_roles.filter(c => c.is_active).map(c => c.role_id));
+    const saveRole = op(a => {
+      actor(a.actor_id, [R.EN]); const d = a.data || {}; const errors = {};
+      const name = String(d.name || '').trim(); const existing = a.role_id ? customRole(a.role_id) : null;
+      if (a.role_id && !existing) fail('not_found');
+      if (!name) errors.name = 'required'; else if (name.length > 40) errors.name = 'too_long';
+      else if (db.custom_roles.some(c => c.role_id !== a.role_id && c.name.toLowerCase() === name.toLowerCase())) errors.name = 'duplicate';
+      if (![R.TECH, R.AC].includes(d.base_role)) errors.base_role = 'required';
+      const is_active = d.is_active !== false;
+      if (existing && !is_active && db.users.some(u => u.is_active && u.role === existing.role_id)) errors.is_active = 'role_in_use';
+      if (Object.keys(errors).length) fail('validation', errors);
+      if (existing) { Object.assign(existing, { name, base_role: d.base_role, is_active }); return { role: existing }; }
+      const role = { role_id: nextId('custom_roles'), name, base_role: d.base_role, is_active };
+      db.custom_roles.push(role); return { role };
+    });
     /** EN ticks what other roles may see. perms: { TECH: { key: bool }, AC: { ... } }; locked/unknown keys are ignored. */
     const setRolePerms = op(a => {
       actor(a.actor_id, [R.EN]);
       Object.entries(a.perms || {}).forEach(([role, keys]) => {
-        const def = ROLE_PERMS[role]; if (!def) fail('validation', { role: 'invalid' });
+        const def = ROLE_PERMS[roleKind(role)]; if (!def || !permRoles().includes(role)) fail('validation', { role: 'invalid' });
         Object.entries(keys || {}).forEach(([key, val]) => {
           if (!(key in def.optional)) return;
           const row = db.role_perms.find(x => x.role === role && x.perm_key === key);
@@ -892,7 +914,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     }
     /** Parts as a given user may see them (BR-01, BR-18): technicians see active parts and no cost unless allowed. */
     function partsForUser(user, o) {
-      const tech = user && user.role === R.TECH;
+      const tech = user && roleKind(user.role) === R.TECH;
       const list = listParts(Object.assign({}, o, { include_inactive: tech ? false : !!(o && o.include_inactive) }));
       if (canViewCost(user)) return list;
       return list.map(p => { const c = Object.assign({}, p); delete c.unit_cost; return c; });
@@ -901,7 +923,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       o = o || {};
       let list = db.withdrawal_requests.slice();
       if (!user) return [];
-      if (user.role === R.TECH) list = list.filter(r => r.requested_by === user.user_id);
+      if (roleKind(user.role) === R.TECH) list = list.filter(r => r.requested_by === user.user_id);
       if (o.status) list = list.filter(r => r.status === o.status);
       return list.sort((a, b) => b.requested_at.localeCompare(a.requested_at));
     }
@@ -1177,14 +1199,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       const u = actor(a.actor_id, [R.EN, R.TECH]);
       const d = a.repair || {}; const existing = d.repair_id ? repairById(d.repair_id) : null;
       if (d.repair_id && !existing) fail('not_found');
-      if (u.role === R.TECH && existing && existing.technician_id !== u.user_id) fail('forbidden');
+      if (roleKind(u.role) === R.TECH && existing && existing.technician_id !== u.user_id) fail('forbidden');
       const errors = {}; const m = machineById(d.machine_id);
       if (!d.machine_id) errors.machine_id = 'required'; else if (!m) errors.machine_id = 'invalid';
       if (!String(d.symptom || '').trim()) errors.symptom = 'required';
       if (!String(d.cause || '').trim()) errors.cause = 'required';
       const tech = userById(d.technician_id);
-      if (!d.technician_id) errors.technician_id = 'required'; else if (!tech || !tech.is_active || tech.role === R.AC) errors.technician_id = 'invalid';
-      else if (u.role === R.TECH && d.technician_id !== u.user_id) errors.technician_id = 'invalid';
+      if (!d.technician_id) errors.technician_id = 'required'; else if (!tech || !tech.is_active || roleKind(tech.role) === R.AC) errors.technician_id = 'invalid';
+      else if (roleKind(u.role) === R.TECH && d.technician_id !== u.user_id) errors.technician_id = 'invalid';
       if (!d.started_at) errors.started_at = 'required'; else if (!isIso(d.started_at)) errors.started_at = 'invalid';
       if (!d.finished_at) errors.finished_at = 'required'; else if (!isIso(d.finished_at)) errors.finished_at = 'invalid';
       else if (!errors.started_at && Date.parse(d.finished_at) < Date.parse(d.started_at)) errors.finished_at = 'before_start';
@@ -1323,14 +1345,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       const existing = d.user_id ? userById(d.user_id) : null;
       if (d.user_id && !existing) fail('not_found');
       if (!String(d.name || '').trim()) errors.name = 'required';
-      if (!vals(R).includes(d.role)) errors.role = 'required';
+      if (!vals(R).includes(d.role) && !(customRole(d.role) && customRole(d.role).is_active)) errors.role = 'required';
       const username = String(d.username || '').trim().toLowerCase();
       if (!username) errors.username = 'required'; else if (!/^[a-z0-9._-]{3,30}$/.test(username)) errors.username = 'username_format';
       else if (db.users.some(u => String(u.username).toLowerCase() === username && u.user_id !== (existing && existing.user_id))) errors.username = 'duplicate';
       const pw = String(d.password || '');
       if (!existing && !pw) errors.password = 'required'; else if (pw && pw.length < 4) errors.password = 'password_short';
       if (Object.keys(errors).length) fail('validation', errors);
-      const fields = { name: String(d.name).trim(), role: d.role, can_view_cost: d.role === R.TECH ? d.can_view_cost === true : true, is_active: d.is_active !== false, username };
+      const fields = { name: String(d.name).trim(), role: d.role, can_view_cost: roleKind(d.role) === R.TECH ? d.can_view_cost === true : true, is_active: d.is_active !== false, username };
       if (pw) { fields.password_salt = newSalt(); fields.password_hash = hashPassword(pw, fields.password_salt); }
       if (existing && existing.role === R.EN && existing.is_active && (fields.role !== R.EN || !fields.is_active)) {
         if (db.users.filter(u => u.role === R.EN && u.is_active).length <= 1) fail('last_en');
@@ -1358,7 +1380,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     }
     /** Lines the user may return: technicians only from their own approved requests. */
     function returnableLines(user) {
-      if (!user || user.role === R.AC) return [];
+      if (!user || roleKind(user.role) === R.AC) return [];
       const reqs = db.withdrawal_requests.filter(r => r.status === ST.APPROVED && (user.role === R.EN || r.requested_by === user.user_id)).sort((a, b) => b.decided_at.localeCompare(a.decided_at));
       const out = [];
       for (const r of reqs) for (const i of itemsOf(r.request_id)) { const q = returnableQty(i.item_id); if (q > 0) out.push({ request: r, item: i, part: partById(i.part_id), returnable_qty: q }); }
@@ -1367,7 +1389,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     function returnsFor(user, o) {
       o = o || {}; if (!user) return [];
       let list = db.part_returns.slice();
-      if (user.role === R.TECH) list = list.filter(r => r.returned_by === user.user_id);
+      if (roleKind(user.role) === R.TECH) list = list.filter(r => r.returned_by === user.user_id);
       if (o.status) list = list.filter(r => r.status === o.status);
       return list.sort((a, b) => b.returned_at.localeCompare(a.returned_at));
     }
@@ -1378,7 +1400,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       const req = it ? requestById(it.request_id) : null;
       if (!a.item_id) errors.item_id = 'required';
       else if (!it || !req || req.status !== ST.APPROVED) errors.item_id = 'invalid';
-      else if (u.role === R.TECH && req.requested_by !== u.user_id) fail('forbidden');
+      else if (roleKind(u.role) === R.TECH && req.requested_by !== u.user_id) fail('forbidden');
       const qty = Number(a.qty);
       if (a.qty === '' || a.qty === undefined || a.qty === null) errors.qty = 'required';
       else if (!Number.isInteger(qty) || qty <= 0) errors.qty = 'invalid_qty';
@@ -1487,7 +1509,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     const importJSON = op(a => {
       let parsed; try { parsed = JSON.parse(a.text); } catch (e) { fail('invalid_json', 'not valid JSON'); }
       if (!parsed || parsed.app !== APP_TAG) fail('invalid_format', 'not a ' + APP_TAG + ' export');
-      if (![1, 2, 3, 4, 5, SCHEMA_VERSION].includes(parsed.schema_version)) fail('invalid_format', 'schema_version ' + parsed.schema_version);
+      if (![1, 2, 3, 4, 5, 6, SCHEMA_VERSION].includes(parsed.schema_version)) fail('invalid_format', 'schema_version ' + parsed.schema_version);
       parsed.data = upgradeDb(parsed.data);
       const why = validateDbShape(parsed.data); if (why) fail('invalid_format', why);
       if (!parsed.data.users.some(u => u.role === R.EN && u.is_active)) fail('invalid_format', 'no active EN user');
@@ -1551,7 +1573,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       // lifecycle
       load, replaceDb, getDb: () => db, setClock: fn => { clock = fn; }, now: () => clock(), onChange: fn => listeners.push(fn),
       // lookups
-      partById, branchById, userById, requestById, itemsOf, listParts, partsForUser, requestsFor, isReduced, partStatus, canViewCost, roleCan, rolePerms, setRolePerms, partHasHistory,
+      partById, branchById, userById, requestById, itemsOf, listParts, partsForUser, requestsFor, isReduced, partStatus, canViewCost, roleCan, rolePerms, setRolePerms, roleKind, customRole, customRoles, permRoles, saveRole, partHasHistory,
       users: () => db.users.slice(), branches: o => db.branches.filter(b => (o && o.include_inactive) || b.is_active).sort((a, b) => a.branch_code.localeCompare(b.branch_code)),
       AUX_TYPES, modelById, machineById, machineKind, childrenOf, repairById, compatOf, substitutesOf, partsForMachine, requestNetCost, repairParts, repairInfo, repairs, linkableRequests, machinesList, nokLueangFeed, openJobs, jobByTicket, partFitsMachine, repairAnalysis,
       machineModels: o => db.machine_models.filter(m => (o && o.include_inactive) || m.is_active).sort((a, b) => a.model_code.localeCompare(b.model_code)),
@@ -2306,6 +2328,30 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       ok(s.setRolePerms({ actor_id: 'U001', perms: { TECH: { view_cost: false } } }).ok); eq(s.canViewCost(tech), false);
       eq(s.getDb().role_perms.length, 3, 'upserted, not duplicated');
     });
+    test('Custom roles: EN adds a role for another department; it works like its base role and gets its own ticks', () => {
+      const now = new Date('2026-12-21T03:00:00Z'); const s = WAG.createStore({ clock: () => now }); s.replaceDb(WAG.buildMockDb(now));
+      const tech = s.getDb().users.find(u => u.role === 'TECH');
+      eq(s.saveRole({ actor_id: tech.user_id, data: { name: 'จัดซื้อ', base_role: 'AC' } }).error, 'forbidden');
+      eq(s.saveRole({ actor_id: 'U001', data: { name: ' ', base_role: 'XX' } }).detail, { name: 'required', base_role: 'required' });
+      const pr = s.saveRole({ actor_id: 'U001', data: { name: 'จัดซื้อ', base_role: 'AC' } }).role;
+      const fm = s.saveRole({ actor_id: 'U001', data: { name: 'Field manager', base_role: 'TECH' } }).role;
+      eq(s.saveRole({ actor_id: 'U001', data: { name: 'จัดซื้อ', base_role: 'TECH' } }).detail, { name: 'duplicate' });
+      eq([s.roleKind(pr.role_id), s.roleKind(fm.role_id), s.roleKind('EN'), s.roleKind('nope')], ['AC', 'TECH', 'EN', null]);
+      eq(s.permRoles(), ['TECH', 'AC', pr.role_id, fm.role_id]);
+      eq([s.roleCan(pr.role_id, 'view_cost'), s.roleCan(pr.role_id, 'requests')], [true, true], 'starts from AC defaults');
+      ok(s.setRolePerms({ actor_id: 'U001', perms: { [pr.role_id]: { view_cost: false, analysis: false } } }).ok);
+      eq([s.roleCan(pr.role_id, 'view_cost'), s.roleCan('AC', 'view_cost'), s.roleCan(pr.role_id, 'analysis')], [false, true, false], 'own ticks, AC untouched');
+      ok(s.saveUser({ actor_id: 'U001', user: { name: 'Buyer', role: pr.role_id, username: 'buyer', password: 'secret12' } }).ok);
+      ok(s.saveUser({ actor_id: 'U001', user: { name: 'Lead', role: fm.role_id, username: 'lead', password: 'secret12' } }).ok);
+      const buyer = s.getDb().users.find(u => u.username === 'buyer'), lead = s.getDb().users.find(u => u.username === 'lead');
+      const items = [{ part_id: 'P0001', qty_requested: 1 }];
+      eq(s.submitRequest({ actor_id: buyer.user_id, branch_id: 'B001', job_type: 'REPAIR', ticket_no: 'TK-1', items }).error, 'forbidden', 'view-only role');
+      ok(s.submitRequest({ actor_id: lead.user_id, branch_id: 'B001', job_type: 'REPAIR', ticket_no: 'TK-1', items }).ok, 'technician-like role');
+      eq(s.canViewCost(buyer), false);
+      eq(s.saveRole({ actor_id: 'U001', role_id: pr.role_id, data: { name: 'จัดซื้อ', base_role: 'AC', is_active: false } }).detail, { is_active: 'role_in_use' });
+      eq(s.saveUser({ actor_id: 'U001', user: { name: 'X', role: 'CR999', username: 'xx', password: 'secret12' } }).detail.role, 'required');
+      const back = WAG.createStore({ clock: () => now }); back.replaceDb(JSON.parse(s.exportJSON()).data); eq(back.roleKind(pr.role_id), 'AC', 'survives export/import');
+    });
     test('Excel export: valid zip with one sheet per topic, escaped text', () => {
       eq(WAG.crc32(new TextEncoder().encode('123456789')).toString(16), 'cbf43926', 'crc32');
       const z = WAG.buildXlsx([{ name: 'อะไหล่', rows: [['a', 'b'], ['x<&>', 2]] }, { name: 'bad:name', rows: [['c']] }]);
@@ -2350,7 +2396,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   const browserStorage = WAG.localStorageAdapter();
   const S = WAG.createStore({ storage: { get: k => (ONLINE.on ? null : browserStorage.get(k)), set: (k, v) => { if (!ONLINE.on) browserStorage.set(k, v); }, remove: k => { if (!ONLINE.on) browserStorage.remove(k); } }, key: 'wag_parts_db_v1', require_job: true });
   window.WAG.store = S; // handy for console debugging
-  const SERVER_OPS = ['setRolePerms', 'submitRequest', 'approveRequest', 'rejectRequest', 'cancelRequest', 'stockIn', 'savePart', 'saveMachineModel', 'saveMachine', 'setPartCompat', 'setPartSubstitutes', 'saveRepair', 'deletePart', 'saveBranch', 'saveUser', 'submitReturn', 'approveReturn', 'rejectReturn', 'cancelReturn', 'importJSON', 'importPartsCSV'];
+  const SERVER_OPS = ['setRolePerms', 'saveRole', 'submitRequest', 'approveRequest', 'rejectRequest', 'cancelRequest', 'stockIn', 'savePart', 'saveMachineModel', 'saveMachine', 'setPartCompat', 'setPartSubstitutes', 'saveRepair', 'deletePart', 'saveBranch', 'saveUser', 'submitReturn', 'approveReturn', 'rejectReturn', 'cancelReturn', 'importJSON', 'importPartsCSV'];
   const API_H = { 'Content-Type': 'application/json', 'X-Partshub': '1' };
   async function api(method, url, body) {
     const r = await fetch(url, { method, headers: API_H, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) });
@@ -2399,7 +2445,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   const UI_KEY = 'wag_parts_ui_v1';
   // Tab order per role; for TECH / AC each tab shows only when EN allows it (Settings → role permissions)
   const TAB_ORDER = { EN: ['dashboard', 'parts', 'requests', 'returns', 'branches', 'machines', 'analysis', 'settings'], AC: ['dashboard', 'parts', 'requests', 'returns', 'branches', 'machines', 'analysis'], TECH: ['parts', 'cart', 'requests', 'returns', 'machines', 'dashboard', 'branches', 'analysis'] };
-  const roleTabs = role => (role === R.EN ? TAB_ORDER.EN : (TAB_ORDER[role] || []).filter(k => S.roleCan(role, k)));
+  // ui.role is the role's kind (EN / TECH / AC), which drives screens; permissions follow the user's own role (built-in or custom).
+  const roleTabs = role => { const u = S.userById(ui.user_id); const real = u && S.roleKind(u.role) === role ? u.role : role; const k = S.roleKind(real); return k === R.EN ? TAB_ORDER.EN : (TAB_ORDER[k] || []).filter(x => S.roleCan(real, x)); };
+  const roleName = r => { const c = S.customRole(r); return c ? c.name : t('role_' + r); };
   let ui = Object.assign({ lang: 'th', role: 'EN', user_id: null, tab: 'dashboard', carts: {}, cart_forms: {} }, safeParse(localStorage.getItem(UI_KEY)));
   Object.assign(ui, { mc_view: 'grid', mc_kind: '', mc_sub: 'machines', mc_branch: '', mc_model: '', mc_q: '', machine_id: null, an_period: '6', parts_q: '', parts_cat: '', parts_stock: '', show_inactive: false, req_filter: null, req_q: '', branch_id: null, branch_from: '', branch_to: '', branch_q: '', top_period: 'this', settings_tab: 'stock_in', mv_part: '', ret_filter: null, parts_view: 'grid', modal: null, cart_errors: {} });
   function safeParse(s) { try { return JSON.parse(s) || {}; } catch (e) { return {}; } }
@@ -2410,7 +2458,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   function ensureUser() {
     const u = S.userById(ui.user_id);
     if (!u || !u.is_active) { ui.user_id = null; localStorage.removeItem(SESSION_KEY); return false; }
-    if (ui.role !== u.role) { ui.role = u.role; ui.tab = roleTabs(ui.role)[0]; }
+    if (ui.role !== S.roleKind(u.role)) { ui.role = S.roleKind(u.role); ui.tab = roleTabs(ui.role)[0]; }
     if (!roleTabs(ui.role).includes(ui.tab)) ui.tab = roleTabs(ui.role)[0];
     return true;
   }
@@ -2428,7 +2476,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         <button class="btn primary block" type="submit">${t('login')}</button>
       </form>
       <p class="muted small" style="margin-top:14px">${t('login_hint')}</p>
-      ${demo.length ? `<details class="demo"><summary>${t('demo_accounts')}</summary><div class="muted small" style="margin:6px 0">${t('demo_note', { pw: WAG.DEFAULT_PASSWORD })}</div><table class="tbl"><tbody>${demo.map(u => `<tr><td><b>${esc(u.username)}</b></td><td>${esc(u.name)}</td><td>${t('role_' + u.role)}</td><td><button class="btn sm" data-action="demo_login" data-v="${esc(u.username)}">${t('login')}</button></td></tr>`).join('')}</tbody></table></details>` : ''}
+      ${demo.length ? `<details class="demo"><summary>${t('demo_accounts')}</summary><div class="muted small" style="margin:6px 0">${t('demo_note', { pw: WAG.DEFAULT_PASSWORD })}</div><table class="tbl"><tbody>${demo.map(u => `<tr><td><b>${esc(u.username)}</b></td><td>${esc(u.name)}</td><td>${esc(roleName(u.role))}</td><td><button class="btn sm" data-action="demo_login" data-v="${esc(u.username)}">${t('login')}</button></td></tr>`).join('')}</tbody></table></details>` : ''}
     </div></div>`;
   }
   const me = () => S.userById(ui.user_id);
@@ -2510,7 +2558,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       <div class="brand"><div class="logo-mark" aria-hidden="true">W</div><div><div class="wm">Lodon Wash &amp; Go · Parts</div><div class="wm-sub">${t('app_sub')}</div></div></div>
       ${tabs}
       <div class="hdr-ctl">
-        <div class="who"><div class="who-n">${esc(me().name)}</div><div class="who-r">${t('role_' + ui.role)} · ${esc(me().username)}</div></div>
+        <div class="who"><div class="who-n">${esc(me().name)}</div><div class="who-r">${esc(roleName(me().role))} · ${esc(me().username)}</div></div>
         <button class="btn sm" data-action="logout">${t('logout')}</button>
         <div class="lang" role="group" aria-label="Language"><button class="${ui.lang === 'th' ? 'on' : ''}" data-action="lang" data-v="th">TH</button><button class="${ui.lang === 'en' ? 'on' : ''}" data-action="lang" data-v="en">EN</button></div>
         ${roleTabs(ui.role).includes('settings') ? `<button class="gear ${ui.tab === 'settings' ? 'on' : ''}" data-action="tab" data-v="settings" title="${t('tab_settings')}" aria-label="${t('tab_settings')}">${GEAR_SVG}</button>` : ''}
@@ -2554,7 +2602,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     const ro = d.reorder;
     const roHtml = ro.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('sku')}</th><th>${t('name')}</th><th>${t('status')}</th><th class="num">${t('on_hand')}</th><th class="num">${t('min_qty')}</th><th class="num">${t('max_qty')}</th><th class="num">${t('suggested_qty')}</th>${ui.role === R.EN ? '<th></th>' : ''}</tr></thead><tbody>${ro.map(r => `<tr><td class="nowrap">${esc(r.part.sku)}</td><td>${esc(partName(r.part))}</td><td>${pstatusBadge(r.part)}</td><td class="num"><b>${int(r.part.qty_on_hand)}</b></td><td class="num">${int(r.part.min_qty)}</td><td class="num">${int(r.part.max_qty)}</td><td class="num"><b>${int(r.suggested_order_qty)}</b> <span class="muted small">${esc(unitL(r.part.unit))}</span></td>${ui.role === R.EN ? `<td><button class="btn sm" data-action="open_stock_in" data-id="${r.part.part_id}">${t('stock_in')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div>` : `<div class="empty"><div class="ic">✅</div>${t('reorder_empty')}</div>`;
     return `<div class="page-h"><h1>${t('tab_dashboard')}</h1><span class="sp"></span><span class="muted small">${ui.role === R.AC ? t('ro_note') : ''}</span></div>
-      <div class="grid g4" style="margin-bottom:16px">${cards.join('')}</div>
+      <div class="grid g-kpi" style="margin-bottom:16px;--kpi-n:${cards.length}">${cards.join('')}</div>
       <div class="grid g-dash">
         <div class="card"><h2>${t('top_parts')}<span class="sp" style="flex:1"></span><span class="chips"><button class="chip ${ui.top_period === 'this' ? 'on' : ''}" data-action="top_period" data-v="this">${t('this_month')}</button><button class="chip ${ui.top_period === 'last' ? 'on' : ''}" data-action="top_period" data-v="last">${t('last_month')}</button></span></h2>${topHtml}</div>
         <div class="card"><h2>${t('reorder_list')}</h2>${roHtml}</div>
@@ -2691,7 +2739,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   // ---------- Returns (FR-13) ----------
   const retBadge = st => `<span class="badge b-${st}">${st === ST.APPROVED ? t('returned') : t('status_' + st)}</span>`;
   function viewReturns() {
-    const u = me(); const tech = u.role === R.TECH; const showCost = canCost();
+    const u = me(); const tech = S.roleKind(u.role) === R.TECH; const showCost = canCost();
     if (tech) {
       const list = S.returnsFor(u); const can = S.returnableLines(u).length > 0;
       return `<div class="page-h"><h1>${t('returns_title')}</h1></div>
@@ -2703,7 +2751,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     const list = S.returnsFor(u, { status: filter || undefined });
     const pend = S.returnsFor(u, { status: ST.PENDING }).length;
     const chips = [['PENDING', t('filter_pending') + ` (${pend})`], ['', t('filter_all')], ['APPROVED', t('returned')], ['REJECTED', t('status_REJECTED')], ['CANCELLED', t('status_CANCELLED')]];
-    return `<div class="page-h"><h1>${t('returns_title')}</h1><span class="sp"></span>${u.role === R.AC ? `<span class="muted small">${t('ro_note')}</span>` : ''}<button class="btn" data-action="export_returns_csv">${t('export_csv')}</button></div>
+    return `<div class="page-h"><h1>${t('returns_title')}</h1><span class="sp"></span>${S.roleKind(u.role) === R.AC ? `<span class="muted small">${t('ro_note')}</span>` : ''}<button class="btn" data-action="export_returns_csv">${t('export_csv')}</button></div>
       <div class="card"><div class="chips" style="margin-bottom:12px">${chips.map(([v, l]) => `<button class="chip ${filter === v ? 'on' : ''}" data-action="ret_filter" data-v="${v}">${l}</button>`).join('')}</div>
       ${list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>${t('ret_no')}</th><th>${t('returned_at')}</th><th>${t('branch')}</th><th>${t('from_request')}</th><th>${t('part')}</th><th class="num">${t('qty')}</th><th>${t('return_reason')}</th><th>${t('returned_by')}</th><th>${t('status')}</th>${showCost ? `<th class="num">${t('credit_cost')}</th>` : ''}</tr></thead><tbody>${list.map(rt => { const p = S.partById(rt.part_id); const q = S.requestById(rt.request_id); return `<tr class="click" data-action="open_return" data-id="${rt.return_id}"><td><img class="photo thumb" style="width:40px;height:40px" src="${esc(rt.photo_data_url)}" alt=""></td><td class="nowrap"><b>${esc(rt.return_no)}</b></td><td class="nowrap">${fmtDate(rt.returned_at, true)}</td><td>${q ? branchLink(q.branch_id) : ''}</td><td class="nowrap">${esc(q ? q.request_no : '')}</td><td>${esc(partName(p))}</td><td class="num">${int(rt.qty)}</td><td class="small" style="max-width:260px">${esc(rt.reason)}</td><td>${esc(userName(rt.returned_by))}</td><td>${retBadge(rt.status)}</td>${showCost ? `<td class="num">${money(rt.credit_cost)}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>` : `<div class="empty"><div class="ic">${filter === 'PENDING' ? '✅' : '↩️'}</div>${filter === 'PENDING' ? t('no_pending_returns') : t('no_returns')}</div>`}</div>`;
   }
@@ -2750,16 +2798,34 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   // ---------- Settings (EN only) ----------
   /** EN ticks what technicians and accounting may see. */
   function permsMatrix() {
-    const RP = WAG.ROLE_PERMS; const roles = ['TECH', 'AC'];
+    const RP = WAG.ROLE_PERMS; const roles = S.permRoles();
     const keys = ['dashboard', 'parts', 'cart', 'requests', 'returns', 'branches', 'machines', 'analysis', 'view_cost'];
     const label = k => (k === 'view_cost' ? '💰 ' + t('can_view_cost') : t(k === 'requests' ? 'tab_requests' : 'tab_' + k));
     const cell = (role, k) => {
-      const d = RP[role];
+      const d = RP[S.roleKind(role)];
       if (d.locked.includes(k)) return `<td class="perm-c"><input type="checkbox" checked disabled title="${esc(t('perm_locked'))}"><div class="muted small">${t('perm_locked')}</div></td>`;
       if (!(k in d.optional)) return `<td class="perm-c muted">—</td>`;
-      return `<td class="perm-c"><input type="checkbox" ${S.roleCan(role, k) ? 'checked' : ''} data-change="role_perm" data-role="${role}" data-key="${k}" aria-label="${esc(t('role_' + role) + ' · ' + label(k))}"></td>`;
+      return `<td class="perm-c"><input type="checkbox" ${S.roleCan(role, k) ? 'checked' : ''} data-change="role_perm" data-role="${role}" data-key="${k}" aria-label="${esc(roleName(role) + ' · ' + label(k))}"></td>`;
     };
-    return `<div class="card"><h2>${t('st_perms')}</h2><div class="hint" style="margin:-6px 0 14px">${t('perm_hint')}</div><div class="tbl-wrap"><table class="tbl perm-tbl"><thead><tr><th>${t('perm_what')}</th>${roles.map(r => `<th class="perm-c">${t('role_' + r)}</th>`).join('')}<th class="perm-c">${t('role_EN')}</th></tr></thead><tbody>${keys.map(k => `<tr><td><b>${label(k)}</b><div class="muted small">${t('perm_d_' + k)}</div></td>${roles.map(r => cell(r, k)).join('')}<td class="perm-c"><input type="checkbox" checked disabled></td></tr>`).join('')}</tbody></table></div><div class="muted small" style="margin-top:10px">${t('perm_cost_note')}</div></div>`;
+    return `<div class="card"><h2>${t('st_perms')}</h2><div class="hint" style="margin:-6px 0 14px">${t('perm_hint')}</div><div class="tbl-wrap"><table class="tbl perm-tbl"><thead><tr><th>${t('perm_what')}</th>${roles.map(r => `<th class="perm-c">${esc(roleName(r))}${S.customRole(r) ? `<div class="muted small" style="font-weight:400">${t('role_base_' + S.roleKind(r))}</div>` : ''}</th>`).join('')}<th class="perm-c">${t('role_EN')}</th></tr></thead><tbody>${keys.map(k => `<tr><td><b>${label(k)}</b><div class="muted small">${t('perm_d_' + k)}</div></td>${roles.map(r => cell(r, k)).join('')}<td class="perm-c"><input type="checkbox" checked disabled></td></tr>`).join('')}</tbody></table></div><div class="muted small" style="margin-top:10px">${t('perm_cost_note')}</div></div>${rolesCard()}`;
+  }
+  /** EN adds roles for other departments; each new role works like TECH (can request parts) or AC (view only). */
+  function rolesCard() {
+    const list = S.customRoles(); const used = id => S.users().filter(u => u.role === id && u.is_active).length;
+    const rows = list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('role_label')}</th><th>${t('role_base')}</th><th class="num">${t('role_users')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${list.map(c => `<tr class="${c.is_active ? '' : 'dim'}"><td><b>${esc(c.name)}</b></td><td>${t('role_base_' + c.base_role)}</td><td class="num">${used(c.role_id)}</td><td>${c.is_active ? t('active') : `<span class="badge b-inactive">${t('inactive')}</span>`}</td><td><button class="btn sm ghost" data-action="open_role_form" data-id="${c.role_id}">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="muted">${t('role_none')}</div>`;
+    return `<div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">${t('roles_custom')}</h2><span style="flex:1"></span><button class="btn primary" data-action="open_role_form">＋ ${t('role_add')}</button></div><div class="hint" style="margin:0 0 12px">${t('roles_hint')}</div>${rows}</div>`;
+  }
+  function modalRoleForm(m) {
+    const c = m.role_id ? S.customRole(m.role_id) : null; const v = m.values || c || { base_role: 'AC', is_active: true }; const e = m.errors || {};
+    const base = b => `<label class="exp-opt" style="cursor:pointer"><input type="radio" name="base_role" value="${b}" ${v.base_role === b ? 'checked' : ''}><span><b>${t('role_base_' + b)}</b><span class="muted small">${t('role_base_d_' + b)}</span></span></label>`;
+    return `<div class="modal sm"><div class="modal-h"><h3>${c ? t('role_edit') : t('role_add')}</h3><button class="btn ghost sm" data-action="close_modal">✕</button></div>
+      <form data-form="role" novalidate><div class="modal-b">
+      <div class="field"><label>${t('role_name')} *</label><input class="input ${e.name ? 'err' : ''}" name="name" maxlength="40" value="${esc(v.name ?? '')}" placeholder="${esc(t('role_name_ph'))}">${ferr(e, 'name')}</div>
+      <div class="field"><label>${t('role_base')} *</label>${base('AC')}${base('TECH')}${ferr(e, 'base_role')}</div>
+      <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" name="is_active" ${v.is_active !== false ? 'checked' : ''}> ${t('active')}</label>${ferr(e, 'is_active')}
+      <div class="muted small" style="margin-top:10px">${t('role_after')}</div>
+      ${m.error ? `<div class="errbox">${esc(errMsg(m.error))}</div>` : ''}</div>
+      <div class="modal-f"><button type="button" class="btn" data-action="close_modal">${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form></div>`;
   }
   function viewSettings() {
     const tabs = ['stock_in', 'parts', 'branches', 'users', 'perms', 'movements', 'data'];
@@ -2768,7 +2834,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     else if (ui.settings_tab === 'parts') { ui.show_inactive = true; body = viewEnParts().replace(/<div class="page-h">[\s\S]*?<\/div>/, `<div class="page-h"><span class="sp"></span><button class="btn primary" data-action="open_part_form">${t('add_part')}</button></div>`); }
     else if (ui.settings_tab === 'branches') body = `<div class="card"><div class="row" style="margin-bottom:10px"><span class="sp" style="flex:1"></span><button class="btn primary" data-action="open_branch_form">${t('add_branch')}</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('branch_code')}</th><th>${t('branch_name')}</th><th>${t('province')}</th><th>${t('site_model')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${S.branches({ include_inactive: true }).map(b => `<tr class="${b.is_active ? '' : 'dim'}"><td><b>${esc(b.branch_code)}</b></td><td>${esc(b.name)}</td><td>${esc(b.province)}</td><td>${t('site_' + b.site_model)}</td><td>${b.is_active ? t('active') : `<span class="badge b-inactive">${t('inactive')}</span>`}</td><td><button class="btn sm ghost" data-action="open_branch_form" data-id="${b.branch_id}">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     else if (ui.settings_tab === 'perms') body = permsMatrix();
-    else if (ui.settings_tab === 'users') body = `<div class="card"><div class="row" style="margin-bottom:10px"><span class="muted small">${t('can_view_cost_hint')}</span><span style="flex:1"></span><button class="btn primary" data-action="open_user_form">${t('add_user')}</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('name')}</th><th>${t('username')}</th><th>${t('role_label')}</th><th>${t('can_view_cost')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${S.users().map(u => `<tr class="${u.is_active ? '' : 'dim'}"><td><b>${esc(u.name)}</b></td><td>${esc(u.username)}</td><td>${t('role_' + u.role)}</td><td>${S.canViewCost(u) ? '✓ ' + t('yes') : t('no')}</td><td>${u.is_active ? t('active') : `<span class="badge b-inactive">${t('inactive')}</span>`}</td><td><button class="btn sm ghost" data-action="open_user_form" data-id="${u.user_id}">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+    else if (ui.settings_tab === 'users') body = `<div class="card"><div class="row" style="margin-bottom:10px"><span class="muted small">${t('can_view_cost_hint')}</span><span style="flex:1"></span><button class="btn primary" data-action="open_user_form">${t('add_user')}</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('name')}</th><th>${t('username')}</th><th>${t('role_label')}</th><th>${t('can_view_cost')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${S.users().map(u => `<tr class="${u.is_active ? '' : 'dim'}"><td><b>${esc(u.name)}</b></td><td>${esc(u.username)}</td><td>${esc(roleName(u.role))}</td><td>${S.canViewCost(u) ? '✓ ' + t('yes') : t('no')}</td><td>${u.is_active ? t('active') : `<span class="badge b-inactive">${t('inactive')}</span>`}</td><td><button class="btn sm ghost" data-action="open_user_form" data-id="${u.user_id}">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     else if (ui.settings_tab === 'movements') {
       const mv = S.movements({ part_id: ui.mv_part || undefined }).slice(0, 300);
       const ref = m => { if (m.ref_type === 'withdrawal_request') { const r = S.requestById(m.ref_id); return r ? `<a href="#" data-action="open_request" data-id="${r.request_id}">${esc(r.request_no)}</a>` : esc(m.ref_id); } if (m.ref_type === 'part_return') { const rt = S.returnById(m.ref_id); return rt ? `<a href="#" data-action="open_return" data-id="${rt.return_id}">${esc(rt.return_no)}</a>` : esc(m.ref_id); } if (m.ref_type === 'stock_in') { const si = S.getDb().stock_ins.find(x => x.stock_in_id === m.ref_id); return esc(si && si.ref_doc ? si.ref_doc : m.ref_id); } return esc(m.ref_id || ''); };
@@ -3027,12 +3093,12 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   }
   function modalRepairForm(m) {
     const x = m.repair_id ? S.repairById(m.repair_id) : null; const e = m.errors || {}; const u = me();
-    const v = m.values || (x ? Object.assign({}, x, { started_at: toLocalInput(x.started_at), finished_at: toLocalInput(x.finished_at) }) : { technician_id: u.role === R.TECH ? u.user_id : '', source: 'MANUAL' });
+    const v = m.values || (x ? Object.assign({}, x, { started_at: toLocalInput(x.started_at), finished_at: toLocalInput(x.finished_at) }) : { technician_id: S.roleKind(u.role) === R.TECH ? u.user_id : '', source: 'MANUAL' });
     const mc = S.machineById(v.machine_id); const showCost = canCost();
     const machineOpts = `<option value="">—</option>` + S.branches().map(b => { const ms = S.machinesList({ branch_id: b.branch_id }); return ms.length ? `<optgroup label="${esc(b.branch_code + ' ' + b.name)}">${ms.filter(y => !y.machine.parent_machine_id).map(y => [y.machine].concat(S.childrenOf(y.machine.machine_id).filter(c => c.is_active))).flat().map(mc2 => `<option value="${mc2.machine_id}" ${mc2.machine_id === v.machine_id ? 'selected' : ''}>${esc(mc2.parent_machine_id ? '\u00a0\u00a0\u00a0└ ' + t('mt_' + (S.modelById(mc2.model_id) || {}).machine_type) + ' ' + mc2.serial_no : mc2.position + ' · ' + machineLabel(mc2))}</option>`).join('')}</optgroup>` : ''; }).join('');
     const reqs = mc ? S.linkableRequests(mc.branch_id, x && x.repair_id) : [];
     const reqLabel = id => { const r = S.requestById(id); return `${r.request_no} · ${fmtDate(r.decided_at)} · ${reqSummary(r)}${showCost ? ' · ' + money(S.requestNetCost(id)) : ''}`; };
-    const techs = S.users().filter(y => y.is_active && y.role !== R.AC && (u.role !== R.TECH || y.user_id === u.user_id));
+    const techs = S.users().filter(y => y.is_active && S.roleKind(y.role) !== R.AC && (S.roleKind(u.role) !== R.TECH || y.user_id === u.user_id));
     const preview = v.request_id && S.requestById(v.request_id) ? `<div class="tl-items" style="margin-top:6px">${partsChips(S.repairParts({ request_id: v.request_id }), showCost)}</div>` : '';
     const ta = (name, label) => `<div class="field"><label>${label} *</label><textarea class="input ${e[name] ? 'err' : ''}" name="${name}" rows="2">${esc(v[name] ?? '')}</textarea>${ferr(e, name)}</div>`;
     return `<div class="modal"><div class="modal-h"><h3>${x ? t('repair_form_edit') : t('repair_form_new')} ${v.source === 'NOKLUEANG' ? srcBadge('NOKLUEANG') : ''}</h3><button class="btn ghost sm" data-action="close_modal">✕</button></div>
@@ -3052,7 +3118,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   function modalRepair(m) {
     const rp = S.repairById(m.repair_id); if (!rp) return ''; const x = S.repairInfo(rp); const showCost = canCost(); const u = me();
     const kv = (k, v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
-    const canEdit = u.role === R.EN || (u.role === R.TECH && rp.technician_id === u.user_id);
+    const canEdit = u.role === R.EN || (S.roleKind(u.role) === R.TECH && rp.technician_id === u.user_id);
     const rq = rp.request_id ? S.requestById(rp.request_id) : null;
     return `<div class="modal"><div class="modal-h"><h3>${t('repair_detail')} · ${esc(rp.repair_no)}</h3><button class="btn ghost sm" data-action="close_modal">✕</button></div><div class="modal-b">
       <div class="kv">${kv(t('machine'), machineLink(x.machine))}${kv(t('branch'), branchLink(rp.branch_id))}${kv('Ticket', `${esc(rp.ticket_no || '—')} ${srcBadge(rp.source)}`)}${kv(t('responsible'), esc(userName(rp.technician_id)))}${kv(t('started_at'), fmtDate(rp.started_at, true))}${kv(t('finished_at'), fmtDate(rp.finished_at, true))}${kv(t('duration'), hoursTxt(x.duration_h))}${kv(t('linked_request'), rq ? `<a href="#" data-action="open_request" data-id="${rq.request_id}">${esc(rq.request_no)}</a>` : '—')}</div>
@@ -3101,6 +3167,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     else if (m.type === 'stock_in') inner = `<div class="modal sm"><div class="modal-h"><h3>${t('stock_in')}</h3><button class="btn ghost sm" data-action="close_modal">✕</button></div><div class="modal-b">${stockInForm(m.part_id, m.errors || {}, m.values)}${(() => { const pid = (m.values && m.values.part_id) || m.part_id; return pid ? `<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h4 style="margin:0 0 10px">${t('restock_part_tl')}</h4>${restockTimeline({ part_id: pid, limit: 5 })}` : ''; })()}</div></div>`;
     else if (m.type === 'branch_form') inner = modalBranchForm(m);
     else if (m.type === 'user_form') inner = modalUserForm(m);
+    else if (m.type === 'role_form') inner = modalRoleForm(m);
     else if (m.type === 'return_form') inner = modalReturnForm(m);
     else if (m.type === 'return') inner = modalReturn(m);
     else if (m.type === 'machine_form') inner = modalMachineForm(m);
@@ -3134,8 +3201,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     const total = r.status === ST.APPROVED ? r.total_cost : null;
     const footer = [];
     footer.push(`<button class="btn" data-action="close_modal">${t('close')}</button>`);
-    if (u.role === R.TECH && r.status === ST.APPROVED && r.requested_by === u.user_id && items.some(i => S.returnableQty(i.item_id) > 0)) footer.push(`<button class="btn" data-action="open_return_form" data-req="${r.request_id}">↩️ ${t('return_part')}</button>`);
-    if (canCancel && u.role === R.TECH) footer.push(`<button class="btn danger" data-action="cancel_request" data-id="${r.request_id}">${t('cancel_request')}</button>`);
+    if (S.roleKind(u.role) === R.TECH && r.status === ST.APPROVED && r.requested_by === u.user_id && items.some(i => S.returnableQty(i.item_id) > 0)) footer.push(`<button class="btn" data-action="open_return_form" data-req="${r.request_id}">↩️ ${t('return_part')}</button>`);
+    if (canCancel && S.roleKind(u.role) === R.TECH) footer.push(`<button class="btn danger" data-action="cancel_request" data-id="${r.request_id}">${t('cancel_request')}</button>`);
     if (canDecide && !m.rejecting) { footer.push(`<button class="btn danger" data-action="start_reject">${t('reject')}</button>`); footer.push(`<button class="btn primary" data-action="approve" data-id="${r.request_id}">✓ ${t('approve')}</button>`); }
     if (canDecide && m.rejecting) footer.push(`<button class="btn danger" data-action="confirm_reject" data-id="${r.request_id}">${t('confirm_reject')}</button>`);
     return `<div class="modal"><div class="modal-h"><h3>${esc(r.request_no)}</h3>${statusBadge(r.status)}${S.isReduced(r) ? `<span class="badge b-reduced">${t('reduced')}</span>` : ''}<button class="btn ghost sm" data-action="close_modal" aria-label="${t('close')}">✕</button></div>
@@ -3172,7 +3239,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     const canDecide = u.role === R.EN && rt.status === ST.PENDING; const canCancel = rt.status === ST.PENDING && rt.returned_by === u.user_id;
     const kv = (k, v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
     const f = [`<button class="btn" data-action="close_modal">${t('close')}</button>`];
-    if (canCancel && u.role === R.TECH) f.push(`<button class="btn danger" data-action="cancel_return" data-id="${rt.return_id}">${t('cancel_return')}</button>`);
+    if (canCancel && S.roleKind(u.role) === R.TECH) f.push(`<button class="btn danger" data-action="cancel_return" data-id="${rt.return_id}">${t('cancel_return')}</button>`);
     if (canDecide && !m.rejecting) { f.push(`<button class="btn danger" data-action="start_reject">${t('reject')}</button>`); f.push(`<button class="btn primary" data-action="approve_return" data-id="${rt.return_id}">✓ ${t('confirm_return')}</button>`); }
     if (canDecide && m.rejecting) f.push(`<button class="btn danger" data-action="reject_return" data-id="${rt.return_id}">${t('confirm_reject')}</button>`);
     return `<div class="modal"><div class="modal-h"><h3>↩️ ${esc(rt.return_no)}</h3>${retBadge(rt.status)}<button class="btn ghost sm" data-action="close_modal">✕</button></div><div class="modal-b">
@@ -3216,7 +3283,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       <div class="field"><label>${t('name')} *</label><input class="input ${e.name ? 'err' : ''}" name="name" value="${esc(v.name ?? '')}">${ferr(e, 'name')}</div>
       <div class="row"><div class="field grow"><label>${t('username')} *</label><input class="input ${e.username ? 'err' : ''}" name="username" autocomplete="off" autocapitalize="none" value="${esc(v.username ?? '')}" placeholder="somchai">${ferr(e, 'username')}</div>
       <div class="field grow"><label>${u ? t('new_password') : t('password') + ' *'}</label><input class="input ${e.password ? 'err' : ''}" name="password" type="password" autocomplete="new-password" placeholder="${u ? t('password_keep') : ''}">${ferr(e, 'password')}</div></div>
-      <div class="field"><label>${t('role_label')} *</label><select class="input" name="role">${opts(Object.values(R), v.role, r => t('role_' + r))}</select></div>
+      <div class="field"><label>${t('role_label')} *</label><select class="input" name="role">${opts(Object.values(R).concat(S.customRoles().filter(c => c.is_active || c.role_id === v.role).map(c => c.role_id)), v.role, r => roleName(r))}</select>${ferr(e, 'role')}</div>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" name="can_view_cost" ${v.can_view_cost ? 'checked' : ''}> ${t('can_view_cost')}</label><div class="muted small" style="margin-bottom:10px">${t('can_view_cost_hint')}</div>
       <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" name="is_active" ${v.is_active !== false ? 'checked' : ''}> ${t('active')}</label>
       ${m.error ? `<div class="errbox">${esc(errMsg(m.error))}</div>` : ''}</div>
@@ -3360,6 +3427,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     open_stock_in: el => { ui.modal = { type: 'stock_in', part_id: el.dataset.id || '', errors: {} }; render(); },
     open_part_form: el => { ui.modal = { type: 'part_form', part_id: el.dataset.id || null, errors: {} }; render(); },
     open_branch_form: el => { ui.modal = { type: 'branch_form', branch_id: el.dataset.id || null, errors: {} }; render(); },
+    open_role_form: el => { ui.modal = { type: 'role_form', role_id: el.dataset.id || null, errors: {} }; render(); },
     open_user_form: el => { ui.modal = { type: 'user_form', user_id: el.dataset.id || null, errors: {} }; render(); },
     delete_part: el => { const res = S.deletePart({ actor_id: ui.user_id, part_id: el.dataset.id }); if (res.ok) { ui.modal = null; toast(t('deleted')); } else ui.modal.error = res.error; render(); },
     ret_filter: el => { ui.ret_filter = el.dataset.v; render(); },
@@ -3433,7 +3501,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       ui.login_busy = true; render();
       api('POST', '/api/session', { username: fd.username, password: fd.password }).then(({ j }) => {
         ui.login_busy = false;
-        if (j && j.ok) { applyServer(j); ui.user_id = j.me; const u = S.userById(j.me); ui.role = u.role; ui.tab = roleTabs(ui.role)[0]; ui.login_error = false; ui.login_name = ''; ui.branch_id = null; }
+        if (j && j.ok) { applyServer(j); ui.user_id = j.me; const u = S.userById(j.me); ui.role = S.roleKind(u.role); ui.tab = roleTabs(ui.role)[0]; ui.login_error = false; ui.login_name = ''; ui.branch_id = null; }
         else { ui.login_error = true; ui.login_name = fd.username; }
         render();
       }).catch(() => { ui.login_busy = false; ui.login_error = true; render(); });
@@ -3441,7 +3509,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     }
     if (kind === 'login') {
       const r = S.login({ username: fd.username, password: fd.password });
-      if (r.ok) { localStorage.setItem(SESSION_KEY, r.user.user_id); ui.user_id = r.user.user_id; ui.role = r.user.role; ui.tab = roleTabs(ui.role)[0]; ui.login_error = false; ui.login_name = ''; ui.branch_id = null; }
+      if (r.ok) { localStorage.setItem(SESSION_KEY, r.user.user_id); ui.user_id = r.user.user_id; ui.role = S.roleKind(r.user.role); ui.tab = roleTabs(ui.role)[0]; ui.login_error = false; ui.login_name = ''; ui.branch_id = null; }
       else { ui.login_error = true; ui.login_name = fd.username; }
       render(); return;
     }
@@ -3495,6 +3563,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       const branch = Object.assign({}, fd, { branch_id: ui.modal.branch_id || undefined, is_active: !!fd.is_active });
       const res = S.saveBranch({ actor_id: ui.user_id, branch });
       if (res.ok) { ui.modal = null; toast(t('saved')); } else { ui.modal.errors = res.detail || {}; ui.modal.values = branch; }
+      render();
+    } else if (kind === 'role') {
+      const data = { name: fd.name, base_role: fd.base_role, is_active: !!fd.is_active };
+      const res = S.saveRole({ actor_id: ui.user_id, role_id: ui.modal.role_id || undefined, data });
+      if (res.ok) { ui.modal = null; toast(t('saved')); } else { ui.modal.errors = res.detail || {}; ui.modal.error = res.error === 'validation' ? null : res.error; ui.modal.values = data; }
       render();
     } else if (kind === 'user') {
       const user = Object.assign({}, fd, { user_id: ui.modal.user_id || undefined, is_active: !!fd.is_active, can_view_cost: !!fd.can_view_cost });
